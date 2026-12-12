@@ -26,6 +26,8 @@ import { fileURLToPath } from "node:url";
 import { products } from "./products.config.mjs";
 import { generateRootFiles } from "./generate-root-files.mjs";
 import { generateTopPage } from "./generate-top-page.mjs";
+import { generateArticles } from "./generate-articles.mjs";
+import { articleForSpecType } from "./articles.config.mjs";
 import { scrapeShopPrice } from "./lib/scrape-rx-free.mjs";
 import { scrapeOtherShopPrice } from "./lib/scrape-rx-free.mjs";
 import {
@@ -621,6 +623,12 @@ async function buildOneProduct(product, template) {
       history: historyForExtras,
       today: todayJstDateString(),
     }),
+    ARTICLE_LINK_SECTION: (() => {
+      const a = articleForSpecType(product.specs && product.specs.type);
+      return a
+        ? `  <p class="article-link"><a href="/hikaku/${a.slug}/">${escapeHtml(a.navLabel)}の全商品を1枚あたりの値段で比較する →</a></p>`
+        : "";
+    })(),
     TRUST_SECTION: renderTrustSection({
       brandKey: product.brandKey,
       hasEyeCareNotice: /高度管理医療機器/.test(`${product.productIntroHtml || ""}${product.productInfoHtml || ""}`),
@@ -736,6 +744,9 @@ async function main() {
   // 一部商品だけをビルドした場合でも他商品のカードは前回分の値のまま
   // 正しく表示される）。
   await generateTopPage();
+
+  // タイプ別の比較記事(/hikaku/〜/)も、全商品の最新 data.json から毎回作り直す
+  await generateArticles();
 }
 
 main().catch((err) => {
