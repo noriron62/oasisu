@@ -130,7 +130,11 @@ function normalizeFullWidthDigits(n) {
 export function isClearanceListing(name) {
   if (!name) return false;
   const n = name.replace(/\s/g, "");
-  return /(見切り品|訳あり|わけあり|アウトレット|在庫処分|在庫限り|特価処分)/.test(n);
+  if (/(見切り品|訳あり|わけあり|アウトレット|在庫処分|在庫限り|特価処分)/.test(n)) return true;
+  // 使用期限が近い・選べる度数が限られている特価品(例:「使用期限間近のため大特価」
+  // 「【度数限定★大特価】」)。ほとんどの人は買えないため、最安値の比較から外す。
+  // ※通常品にも「使用期限3年前後」という表記があるため、「使用期限」単独では判定しない。
+  return /(期限間近|期限が?近い|期限切迫|期限迫|度数限定)/.test(n);
 }
 
 /**

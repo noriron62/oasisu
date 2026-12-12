@@ -570,6 +570,9 @@ async function buildOneProduct(product, template) {
 
   const html = renderTemplate(template, {
     PAGE_TITLE: escapeHtml(product.siteName),
+    // 検索結果に出る<title>。seoTitleがあればそれを使い、なければ従来どおり
+    // 「サイト名｜楽天・Yahoo!ショッピング比較」にする。
+    HEAD_TITLE: escapeHtml(product.seoTitle || `${product.siteName}｜楽天・Yahoo!ショッピング比較`),
     META_DESCRIPTION: escapeHtml(product.metaDescription),
     SUBTITLE: escapeHtml(product.subtitle),
     CANONICAL_URL: escapeHtml(canonicalUrl),
