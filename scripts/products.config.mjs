@@ -976,6 +976,8 @@ export const products = [
       // 「ワンデーピュアうるおいプラス」という競合製品名を含めているだけの
       // 別ブランド商品を除外する
       if (/(プライムワンデー|アイレ|AIRE)/i.test(n)) return false;
+      // 同じシリーズの2週間タイプ「2ウィークピュア うるおいプラス」(1箱6枚)を除外する
+      if (/(2ウィーク|２ウィーク|2week|２week|ツーウィーク|2週間|２週間)/i.test(n)) return false;
       return /(ピュア|1?daypure)/i.test(n) && /うるおいプラス/.test(n);
     },
 
@@ -1336,6 +1338,9 @@ export const products = [
       // 「ワンデーピュアうるおいプラス」という競合製品名を含めているだけの
       // 別ブランド商品を除外する
       if (/(プライムワンデー|アイレ|AIRE)/i.test(n)) return false;
+      // 同じシリーズの2週間タイプ「2ウィークピュア うるおいプラス 乱視用」(1箱6枚)を
+      // ワンデーの箱数と取り違えないよう除外する
+      if (/(2ウィーク|２ウィーク|2week|２week|ツーウィーク|2週間|２週間)/i.test(n)) return false;
       if (!/(乱視|トーリック|toric)/i.test(n)) return false;
       return /(ピュア|1?daypure)/i.test(n) && /うるおいプラス/.test(n);
     },
