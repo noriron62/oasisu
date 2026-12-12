@@ -27,6 +27,7 @@ import { products } from "./products.config.mjs";
 import { generateRootFiles } from "./generate-root-files.mjs";
 import { generateTopPage } from "./generate-top-page.mjs";
 import { generateArticles } from "./generate-articles.mjs";
+import { generateAboutPage } from "./generate-about-page.mjs";
 import { articleForSpecType } from "./articles.config.mjs";
 import { renderProductPage } from "./lib/product-page.mjs";
 import { scrapeShopPrice } from "./lib/scrape-rx-free.mjs";
@@ -676,6 +677,9 @@ async function main() {
 
   // タイプ別の比較記事(/hikaku/〜/)も、全商品の最新 data.json から毎回作り直す
   await generateArticles();
+
+  // 運営者情報ページ(/about/)も、共通のヘッダー・フッターで作り直す
+  await generateAboutPage();
 }
 
 main().catch((err) => {
