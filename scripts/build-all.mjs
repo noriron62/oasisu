@@ -28,6 +28,7 @@ import { generateRootFiles } from "./generate-root-files.mjs";
 import { generateTopPage } from "./generate-top-page.mjs";
 import { generateArticles } from "./generate-articles.mjs";
 import { articleForSpecType } from "./articles.config.mjs";
+import { renderProductPage } from "./lib/product-page.mjs";
 import { scrapeShopPrice } from "./lib/scrape-rx-free.mjs";
 import { scrapeOtherShopPrice } from "./lib/scrape-rx-free.mjs";
 import {
@@ -482,10 +483,7 @@ async function buildOneProduct(product, template) {
       });
     }
 
-    rxFreeSectionHtml =
-      sectionHtml +
-      (rxFreePriceHistoryHtml ? `\n\n${rxFreePriceHistoryHtml}` : "") +
-      `\n\n  <hr style="border:none; border-top:1px solid var(--line); margin:32px 0;" />\n\n  <h2 class="section-heading" style="margin-bottom:4px;">処方箋ありでも良ければこちら</h2>`;
+    rxFreeSectionHtml = sectionHtml + (rxFreePriceHistoryHtml ? `\n\n${rxFreePriceHistoryHtml}` : "");
 
   }
 
@@ -552,96 +550,25 @@ async function buildOneProduct(product, template) {
     });
   }
 
-  // ---- HTML生成 ----
+  // ---- HTML生成 ----(2026-12 リニューアル後のデザイン。組み立ては lib/product-page.mjs)
   const canonicalUrl = siteUrl;
-  const allItems = unitResults.flatMap((r) => [...r.rakutenRanking, ...r.yahooRanking]);
-  // 「商品とは」欄の画像は、各商品フォルダに用意しているproduct-1.jpg
-  // (運営者が手動でアップロードした、確実に正しい商品写真)を常に使う。
-  // productInfoImageOverride(外部URL指定)がある場合のみ、そちらを優先する。
-  const rakutenImage = product.productInfoImageOverride || "images/product-1.jpg";
-
-  // 上ですでに取得済みの otherShopsRankedByUnitKey から、表示用HTMLを生成する
-  const otherShopsHtmlByUnitKey = {};
-  for (const unit of product.units) {
-    if (!otherShopsRankedByUnitKey[unit.key]) continue;
-    otherShopsHtmlByUnitKey[unit.key] = renderOtherShopsSection(unit, otherShopsRankedByUnitKey[unit.key]);
-  }
-
-  const unitsHtml = unitResults
-    .map(({ unit, rakutenRanking, yahooRanking }) =>
-      renderUnitSection(unit, rakutenRanking, yahooRanking, otherShopsHtmlByUnitKey[unit.key] || "")
-    )
-    .join("\n");
-
-  const html = renderTemplate(template, {
-    PAGE_TITLE: escapeHtml(product.siteName),
-    // 検索結果に出る<title>。seoTitleがあればそれを使い、なければ従来どおり
-    // 「サイト名｜楽天・Yahoo!ショッピング比較」にする。
-    HEAD_TITLE: escapeHtml(product.seoTitle || `${product.siteName}｜楽天・Yahoo!ショッピング比較`),
-    META_DESCRIPTION: escapeHtml(product.metaDescription),
-    SUBTITLE: escapeHtml(product.subtitle),
-    CANONICAL_URL: escapeHtml(canonicalUrl),
-    SEARCH_CONSOLE_VERIFICATION: product.searchConsoleVerification || "",
-    THEME_STYLE: renderThemeStyle(product.theme),
-    JSON_LD:
-      buildJsonLd({
-        productName: product.productSchemaName,
-        siteName: product.siteName,
-        allItems,
-        brandName: product.brandName,
-      }) +
-      "\n" +
-      buildBreadcrumbJsonLd({
-        siteBaseUrl: SITE_BASE_URL,
-        productName: product.shortName || product.siteName,
-        productUrl: canonicalUrl,
-      }),
-    BREADCRUMB_HTML: `  <nav class="breadcrumb" aria-label="パンくずリスト">
-    <a href="/">ホーム</a><span class="sep">&gt;</span><span>${escapeHtml(product.shortName || product.siteName)}</span>
-  </nav>`,
-    PRODUCT_LIST_FOOTER_HTML: renderProductListFooterByBrand(products),
-    UPDATED_TEXT: escapeHtml(formatUpdatedText(updatedAt)),
-    HERO_SECTION: overallBest
-      ? renderHeroSection(overallBest, overallBestUnit.heroLabel, overallBestUnit.heroName)
-      : "",
-    RX_FREE_SECTION: rxFreeSectionHtml,
-    PRODUCT_INTRO: product.productIntroHtml,
-    UNITS_HTML: unitsHtml,
-    PRICE_HISTORY_SECTION: priceHistorySectionHtml,
-    CONCLUSION_SECTION: renderConclusionSection({
-      productName: product.shortName || product.siteName.replace(/\s*最安値.*$/, ""),
-      overallBest,
-      unitLabel: overallBestUnit ? overallBestUnit.label : "",
-      history: historyForExtras,
-      today: todayJstDateString(),
-      rxFreeBest: rxFreeBestForHistory,
-    }),
-    FAQ_SECTION: renderFaqSection({
-      productName: product.shortName || product.siteName.replace(/\s*最安値.*$/, ""),
-      unitResults,
-      otherShopsRankedByUnitKey,
-      history: historyForExtras,
-      today: todayJstDateString(),
-    }),
-    EXPERIENCE_SECTION: renderExperienceSection(product.experience),
-    LENS_SPEC_SECTION: renderLensSpecSection(product),
-    ARTICLE_LINK_SECTION: (() => {
-      const a = articleForSpecType(product.specs && product.specs.type);
-      return a
-        ? `  <p class="article-link"><a href="/hikaku/${a.slug}/">${escapeHtml(a.navLabel)}の全商品を1枚あたりの値段で比較する →</a></p>`
-        : "";
-    })(),
-    TRUST_SECTION: renderTrustSection({
-      brandKey: product.brandKey,
-      hasEyeCareNotice: /高度管理医療機器/.test(`${product.productIntroHtml || ""}${product.productInfoHtml || ""}`),
-    }),
-    PRODUCT_INFO_HEADING: escapeHtml(product.productInfoHeading),
-    PRODUCT_INFO_HTML: product.productInfoHtml,
-    PRODUCT_INFO_IMAGE: escapeHtml(rakutenImage),
-    REVIEW_LINKS: renderReviewLinks(
-      overallBestUnitResult?.rakutenRanking[0],
-      overallBestUnitResult?.yahooRanking[0]
-    ),
+  const html = renderProductPage({
+    product,
+    products,
+    root: ROOT,
+    template,
+    canonicalUrl,
+    siteBaseUrl: SITE_BASE_URL,
+    updatedAt,
+    unitResults,
+    otherShopsRankedByUnitKey,
+    overallBest,
+    overallBestUnit,
+    overallBestUnitResult,
+    priceHistorySectionHtml,
+    historyForExtras,
+    rxFreeSectionHtml,
+    rxFreeBestForHistory,
   });
 
   await writeFile(path.join(outDir, "data.json"), JSON.stringify(payload, null, 2), "utf-8");

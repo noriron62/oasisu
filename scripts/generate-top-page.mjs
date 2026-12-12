@@ -18,7 +18,21 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { products } from "./products.config.mjs";
-import { escapeHtml } from "./lib/common.mjs";
+import { escapeHtml, formatUpdatedText } from "./lib/common.mjs";
+import { updates } from "./updates.config.mjs";
+import {
+  SITE_NAME,
+  TYPE_ORDER,
+  TYPE_COLORS,
+  TYPE_MARKS,
+  typeLabelOf,
+  productNameHtml,
+  readProductData,
+  renderTopStrip,
+  renderSiteHeader,
+  renderSiteFooter,
+  renderHeadAssets,
+} from "./lib/layout.mjs";
 import { articles } from "./articles.config.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -243,12 +257,9 @@ ${linksHtml}
 }
 
 function renderColumnHtml() {
-  return COLUMNS.map(
-    (c) => `      <div class="column-item">
-        <h3>${escapeHtml(c.q)}</h3>
-        <p>${escapeHtml(c.a)}</p>
-      </div>`
-  ).join("\n");
+  return `<div class="qa-list">\n${COLUMNS.map(
+    (c) => `      <details class="qa"><summary>${escapeHtml(c.q)}</summary><p>${escapeHtml(c.a)}</p></details>`
+  ).join("\n")}\n</div>`;
 }
 
 /**
@@ -289,9 +300,9 @@ function renderSpecCompareTable(productsWithData) {
     .map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`)
     .join("");
 
-  return `  <section class="spec-compare" aria-label="商品スペック比較表">
-    <h2 class="section-heading">商品スペック比較表</h2>
-    <p class="section-sub">列の見出しをクリックすると並び替え、プルダウンで絞り込みができます</p>
+  return `  <section class="sec spec-compare" id="spec" aria-label="商品スペック比較表">
+    <h2 class="sec-h">スペック比較表</h2>
+    <p class="sec-lead">列の見出しをクリックすると並び替え、プルダウンで絞り込みができます</p>
 
     <div class="spec-controls">
       <label>タイプで絞り込む:
@@ -435,60 +446,189 @@ function buildJsonLd(productsWithData) {
     .join("\n");
 }
 
+// ---- 2026-12 リニューアル後のトップページの部品 ----
+
+const yen = (n) => Math.round(n).toLocaleString("ja-JP");
+
+/** 各商品の前回データ(1枚あたり・1箱あたり)をまとめる */
+function collectRows(productsWithData) {
+  return productsWithData.map(({ product, overallBest }) => {
+    const lensesPerBox = product.lensesPerBox || 30;
+    const per = overallBest && typeof overallBest.rawUnitPrice === "number" ? overallBest.rawUnitPrice : null;
+    return {
+      product,
+      type: typeLabelOf(product),
+      name: product.shortName || product.siteName,
+      per,
+      box: per !== null ? per * lensesPerBox : null,
+      lensesPerBox,
+      image: findProductImage(product),
+    };
+  });
+}
+
+/** 01 タイプ別の最安値比較(色付きの3行) */
+function renderTypeRows(rows) {
+  return `<div class="t-types">\n${TYPE_ORDER.map((type) => {
+    const list = rows.filter((r) => r.type === type);
+    const article = articles.find((a) => a.navLabel.startsWith(type));
+    const prices = list.filter((r) => r.per !== null).map((r) => r.per);
+    const min = prices.length ? Math.min(...prices) : null;
+    const href = article ? `/hikaku/${article.slug}/` : "#list";
+    return `<a class="t-type" href="${href}" style="--c:${TYPE_COLORS[type]}">
+<span class="t-type-mark">${TYPE_MARKS[type]}</span>
+<span class="t-type-body"><strong>${type}ワンデー<span class="pc-only">の最安値比較</span></strong><span>${list.length}商品を1枚あたりで比較</span></span>
+<span class="t-type-price">${min !== null ? `1枚 <span class="num">${Math.round(min)}</span>円〜` : ""}</span>
+<span class="t-type-go">比べる →</span>
+</a>`;
+  }).join("\n")}\n</div>`;
+}
+
+/** 02 商品一覧(タイプ別・1枚あたりの安い順) */
+function renderProductList(rows) {
+  return TYPE_ORDER.map((type) => {
+    const list = rows
+      .filter((r) => r.type === type)
+      .sort((a, b) => (a.per ?? 1e9) - (b.per ?? 1e9));
+    if (list.length === 0) return "";
+    const trs = list
+      .map((r) => {
+        const search = `${r.name} ${r.product.brand || ""} ${type}`;
+        return `<tr data-search="${escapeHtml(search)}">
+<td class="pl-img">${r.image ? `<img src="${escapeHtml(r.image)}" alt="" loading="lazy" />` : ""}</td>
+<td class="pl-name"><a href="/${r.product.slug}/">${productNameHtml(r.name)}</a><span class="sub">${escapeHtml(r.product.brand || "")}</span></td>
+<td class="pl-box">${r.box !== null ? `<span class="sub">1箱(${r.lensesPerBox}枚)</span><span class="num">${yen(r.box)}</span>円` : "―"}</td>
+<td class="pl-per">${r.per !== null ? `<span class="sub">1枚あたり</span><span class="num">${Math.round(r.per)}</span>円` : "―"}</td>
+<td class="pl-go"><a class="btn-blue" href="/${r.product.slug}/">最安値を見る →</a></td>
+</tr>`;
+      })
+      .join("\n");
+    return `<div class="pl-group">
+<p class="pl-group-h" style="--c:${TYPE_COLORS[type]}"><span>${TYPE_MARKS[type]}</span>${type}(${list.length}商品)</p>
+<table class="plist"><tbody>
+${trs}
+</tbody></table>
+</div>`;
+  }).join("\n");
+}
+
+/** 05 更新情報(新しい順に5件) */
+function renderUpdates() {
+  const auto = products
+    .filter((p) => p.addedOn)
+    .map((p) => ({ date: p.addedOn, text: `${p.shortName || p.siteName}の最安値比較を追加しました`, href: `/${p.slug}/` }));
+  const list = [...auto, ...updates]
+    .map((u, i) => ({ ...u, i }))
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.i - b.i))
+    .slice(0, 5);
+  return `<ul class="updates">\n${list
+    .map((u) => {
+      const [y, m, d] = u.date.split("-");
+      const text = u.href ? `<a href="${u.href}">${escapeHtml(u.text)}</a>` : escapeHtml(u.text);
+      return `<li><time datetime="${u.date}">${y}.${m}.${d}</time><span>${text}</span></li>`;
+    })
+    .join("\n")}\n</ul>`;
+}
+
+/** サイドバー */
+function renderSidebar(rows) {
+  const typeLinks = TYPE_ORDER.map((type) => {
+    const article = articles.find((a) => a.navLabel.startsWith(type));
+    const n = rows.filter((r) => r.type === type).length;
+    return `<a class="side-link" href="${article ? `/hikaku/${article.slug}/` : "#list"}"><span><span class="side-dot" style="background:${TYPE_COLORS[type]}"></span>${type}ワンデー</span><span class="p" style="color:#4A6378">${n}商品</span></a>`;
+  }).join("\n");
+  const brands = [...new Set(rows.map((r) => r.product.brand).filter(Boolean))];
+  const brandLinks = brands
+    .map((b) => `<a class="side-link" href="#list" data-brand="${escapeHtml(b)}">${escapeHtml(b)}<span class="p" style="color:#4A6378">${rows.filter((r) => r.product.brand === b).length}</span></a>`)
+    .join("\n");
+  return `<div class="side-box side-search">
+<p class="side-h">商品をさがす</p>
+<div><input type="search" id="site-search" placeholder="例:メダリスト、乱視" aria-label="商品名でさがす" /></div>
+</div>
+<nav class="side-box" aria-label="タイプ別">
+<p class="side-h">タイプ別に比べる</p>
+${typeLinks}
+</nav>
+<nav class="side-box" aria-label="メーカー別">
+<p class="side-h">メーカー別</p>
+${brandLinks}
+</nav>
+<div class="side-exp"><p class="side-h">運営者の体験</p><div>運営者は、メダリストワンデープラスを長年愛用しています。通販で最安値のショップから買い続けています。<br><a href="/medalist-saiyasu/#s-exp" style="font-weight:700">体験談を読む →</a></div></div>
+<div class="side-box">
+<p class="side-h">このサイトについて</p>
+<ul class="side-list">
+<li>楽天市場・Yahoo!ショッピングの価格を毎日調べています</li>
+<li>処方箋不要で買えるショップを中心に、1枚あたりの値段で比べています</li>
+<li>期限が近い商品やお試し用の少量パックは比較から外しています</li>
+</ul>
+<a class="side-more" href="/about/">運営者情報 →</a>
+</div>
+<div class="side-note">コンタクトレンズは高度管理医療機器です。購入前に眼科で検査を受け、定期的に目の状態を確認してください。</div>
+<script>
+(function () {
+  var box = document.getElementById("site-search");
+  if (!box) return;
+  function apply() {
+    var q = box.value.trim().toLowerCase();
+    document.querySelectorAll(".plist tr[data-search]").forEach(function (tr) {
+      tr.style.display = !q || tr.dataset.search.toLowerCase().indexOf(q) !== -1 ? "" : "none";
+    });
+    document.querySelectorAll(".pl-group").forEach(function (g) {
+      var any = [].some.call(g.querySelectorAll("tr[data-search]"), function (tr) { return tr.style.display !== "none"; });
+      g.style.display = any ? "" : "none";
+    });
+  }
+  box.addEventListener("input", apply);
+  box.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); document.getElementById("list").scrollIntoView(); } });
+  document.querySelectorAll("[data-brand]").forEach(function (a) {
+    a.addEventListener("click", function () { box.value = a.dataset.brand; apply(); });
+  });
+})();
+</script>`;
+}
+
 export async function generateTopPage() {
   const template = await readFile(TEMPLATE_PATH, "utf-8");
 
   const productsWithData = [];
+  let latest = null;
   for (const product of products) {
     const overallBest = await loadOverallBest(product);
     productsWithData.push({ product, overallBest });
+    const d = readProductData(ROOT, product);
+    if (d && d.updatedAt && (!latest || d.updatedAt > latest)) latest = d.updatedAt;
   }
+  const rows = collectRows(productsWithData);
 
   await mkdir(OUT_DIR, { recursive: true });
   // style.cssはルートにも必要（各商品ページと同じデザインをそのまま使うため）
   await copyFile(STYLE_CSS_PATH, path.join(OUT_DIR, "style.css"));
 
-  const heroImagePath = path.join(OUT_DIR, "images", "hero.jpg");
-  const heroImageHtml = existsSync(heroImagePath)
-    ? `<img class="hero-image-real" src="/images/hero.jpg" alt="コンタクトレンズ最安値比較" />`
-    : `<div class="hero-image">ここにトップ画像を配置できます(images/hero.jpg を docs-root/images/ に置いてください)</div>`;
-
-  const html = template
-    .replace("{{SEARCH_CONSOLE_VERIFICATION}}", "")
-    .replace(/{{PAGE_TITLE}}/g, escapeHtml("コンタクトレンズ最安値通販価格情報 毎日更新中！"))
-    .replace(
-      /{{META_DESCRIPTION}}/g,
-      escapeHtml(
-        "楽天市場・Yahoo!ショッピングの価格を毎日チェックし、人気コンタクトレンズブランドの最安値をショップ別にまとめています。"
-      )
-    )
-    .replace(/{{CANONICAL_URL}}/g, escapeHtml(`${SITE_BASE_URL}/`))
-    .replace("{{HERO_IMAGE_HTML}}", heroImageHtml)
-    .replace(
-      "{{SUBTITLE}}",
-      escapeHtml(
-        "楽天市場・Yahoo!ショッピングの価格を毎日チェックし、人気コンタクトレンズブランドの最安値をショップ別にまとめています。"
-      )
-    )
-    .replace("{{PRODUCT_COUNT}}", String(products.length))
-    .replace("{{JUMP_NAV_HTML}}", renderJumpNav(productsWithData))
-    .replace("{{TODAY_TEXT}}", formatTodayText(new Date()))
-    .replace("{{BRAND_SECTIONS_HTML}}", renderBrandSections(productsWithData))
-    .replace("{{SPEC_COMPARE_TABLE}}", renderSpecCompareTable(productsWithData))
-    .replace(
-      "{{ARTICLE_LINKS_HTML}}",
-      articles
-        .map(
-          (a) => `      <div class="column-item">
-        <h3><a href="/hikaku/${a.slug}/">${escapeHtml(a.navLabel)}の最安値比較 →</a></h3>
-        <p>${escapeHtml(a.metaDescription)}</p>
-      </div>`
-        )
-        .join("\n")
-    )
-    .replace("{{COLUMN_HTML}}", renderColumnHtml())
-    .replace("{{FOOTER_LINKS_HTML}}", renderFooterLinks(productsWithData))
-    .replace("{{JSON_LD}}", buildJsonLd(productsWithData));
+  const description =
+    "楽天市場・Yahoo!ショッピングの価格を毎日調べ、1日使い捨てコンタクトレンズの最安値を1枚あたりの値段で比較しています。";
+  const values = {
+    SEARCH_CONSOLE_VERIFICATION: "",
+    PAGE_TITLE: escapeHtml(SITE_NAME),
+    META_DESCRIPTION: escapeHtml(description),
+    CANONICAL_URL: escapeHtml(`${SITE_BASE_URL}/`),
+    HEAD_ASSETS: renderHeadAssets(),
+    JSON_LD: buildJsonLd(productsWithData),
+    TOP_STRIP: renderTopStrip(latest ? formatUpdatedText(latest).replace("最終更新: ", "") + " 更新" : ""),
+    SITE_HEADER: renderSiteHeader(),
+    SUBTITLE: escapeHtml(
+      "同じレンズでも、ショップや箱数で1枚あたりの値段は大きく変わります。人気の1日使い捨てコンタクトを、本当に安い買い方で比べられます。"
+    ),
+    PRODUCT_COUNT: String(products.length),
+    TODAY_TEXT: escapeHtml(formatTodayText(new Date()).replace(/\(.*\)$/, "")),
+    TYPE_ROWS: renderTypeRows(rows),
+    PRODUCT_LIST: renderProductList(rows),
+    SPEC_COMPARE_TABLE: renderSpecCompareTable(productsWithData),
+    COLUMN_HTML: renderColumnHtml(),
+    UPDATES_HTML: renderUpdates(),
+    SIDEBAR: renderSidebar(rows),
+    SITE_FOOTER: renderSiteFooter(products),
+  };
+  const html = template.replace(/{{([A-Z_]+)}}/g, (m, k) => (k in values ? values[k] : m));
 
   await writeFile(path.join(OUT_DIR, "index.html"), html, "utf-8");
   console.log(`[info] トップページを生成しました（対象商品: ${products.length}件）`);

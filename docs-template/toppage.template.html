@@ -23,79 +23,69 @@
 <meta property="og:title" content="{{PAGE_TITLE}}" />
 <meta property="og:description" content="{{META_DESCRIPTION}}" />
 <meta property="og:url" content="{{CANONICAL_URL}}" />
+<meta property="og:image" content="{{CANONICAL_URL}}images/hero.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css" />
+{{HEAD_ASSETS}}
 {{JSON_LD}}
 </head>
-<body>
+<body class="site">
 
-<!-- トップ画像：ご自身で用意した画像に差し替える場合は images/hero.jpg を配置してください -->
-{{HERO_IMAGE_HTML}}
+{{TOP_STRIP}}
+{{SITE_HEADER}}
 
-<div class="wrap">
-
-  <header class="top">
-    <span class="eyebrow">Daily Price Check</span>
-    <h1>{{PAGE_TITLE}}</h1>
-    <p class="subtitle">{{SUBTITLE}}</p>
-    <div class="trust-strip">
-      <span class="trust-pill">毎日更新！</span>
-      <span class="trust-pill">楽天市場 × Yahoo!ショッピング</span>
-      <span class="trust-pill">{{PRODUCT_COUNT}}商品を比較中</span>
-    </div>
-    <div class="jump-nav">
-{{JUMP_NAV_HTML}}
-    </div>
-  </header>
-
-  <div class="value-explainer about-box">
-    <h2 class="section-heading">このサイトについて</h2>
-    <p>
-      当サイトでは、人気の1日使い捨てコンタクトレンズについて、楽天市場・Yahoo!ショッピング両方の価格を毎日チェックし、ショップ別の最安値ランキングを掲載しています。
-    </p>
-    <ul>
-      <li>商品ごとに複数の購入単位(箱数・パック)で比較</li>
-      <li>1枚あたりの単価で、本当にお得な買い方が分かる</li>
-      <li>価格推移グラフで、値上がり・値下がりの傾向も確認できる</li>
-    </ul>
-    <p>あなたの使用しているコンタクトレンズの最安値がきっと見つかりますよ。</p>
+<section class="t-hero">
+<div class="site-inner">
+  <div class="t-hero-text">
+    <p class="t-hero-kicker">楽天市場・Yahoo!ショッピングを毎日調べています</p>
+    <h1>コンタクトの最安値は、<br>毎日変わる。</h1>
+    <p class="t-hero-lead">{{SUBTITLE}}</p>
+    <div class="t-hero-btns"><a class="btn-orange" href="#list">商品一覧を見る →</a><a class="btn-ghost" href="#type">タイプ別に比べる</a></div>
   </div>
+  <img class="t-hero-img" src="/images/hero.jpg" alt="コンタクトレンズのイメージ" width="1200" height="675" />
+</div>
+</section>
 
-  <div class="today-banner">{{TODAY_TEXT}}現在の最安値はこちら！</div>
+<div class="t-stats"><div class="site-inner">
+  <div><span class="num">{{PRODUCT_COUNT}}</span><span class="u">商品</span><p>1日使い捨てを比較</p></div>
+  <div><span class="num">毎日</span><p>価格を調べて更新</p></div>
+  <div><span class="num">30</span><span class="u">日</span><p>最安値の推移を記録</p></div>
+</div></div>
 
-{{BRAND_SECTIONS_HTML}}
+<div class="site-body">
+<main class="site-main">
+
+  <section class="sec" id="type">
+    <h2 class="sec-h">タイプ別の最安値比較</h2>
+    <p class="sec-lead">近視用・乱視用・遠近両用ごとに、全商品の1枚あたりを1つの表で比べています。</p>
+{{TYPE_ROWS}}
+  </section>
+
+  <section class="sec" id="list">
+    <h2 class="sec-h">商品一覧<span class="sec-note">{{TODAY_TEXT}}時点・1枚あたりの安い順</span></h2>
+{{PRODUCT_LIST}}
+  </section>
 
 {{SPEC_COMPARE_TABLE}}
 
-  <section class="column-section" aria-label="タイプ別の最安値比較">
-    <h2 class="section-heading">タイプ別の最安値比較</h2>
-    <p class="column-sub">同じタイプのワンデーを、1枚あたりの値段と両目1年分の費用で比べられます(毎日更新)</p>
-    <div class="column-grid">
-{{ARTICLE_LINKS_HTML}}
-    </div>
-  </section>
-
-  <section class="column-section" aria-label="コンタクトレンズ選びのコラム">
-    <h2 class="section-heading">コンタクトレンズ選びのコラム</h2>
-    <p class="column-sub">購入前に知っておきたい、よくある疑問をまとめました</p>
-    <div class="column-grid">
+  <section class="sec" id="guide">
+    <h2 class="sec-h">コンタクトレンズ選びのコラム</h2>
+    <p class="sec-lead">質問をクリックすると答えが開きます。</p>
 {{COLUMN_HTML}}
-    </div>
   </section>
 
-  <footer class="sitemap">
-    <div>
-      <h3>商品一覧</h3>
-      <div class="links">
-{{FOOTER_LINKS_HTML}}
-      </div>
-    </div>
-    <a class="op-link" href="/about/">運営者情報 →</a>
-  </footer>
+  <section class="sec" id="news">
+    <h2 class="sec-h">更新情報</h2>
+{{UPDATES_HTML}}
+  </section>
 
+</main>
+
+<aside class="site-side">
+{{SIDEBAR}}
+</aside>
 </div>
+
+{{SITE_FOOTER}}
+
 </body>
 </html>

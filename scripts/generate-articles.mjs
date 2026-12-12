@@ -14,6 +14,7 @@ import { fileURLToPath } from "node:url";
 import { products } from "./products.config.mjs";
 import { articles } from "./articles.config.mjs";
 import { escapeHtml } from "./lib/common.mjs";
+import { renderTopStrip, renderSiteHeader, renderSiteFooter, renderHeadAssets, productNameHtml, TYPE_COLORS } from "./lib/layout.mjs";
 import { MAKER_OFFICIAL_SITES, renderLensSpecBody } from "./lib/page-extras.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -154,9 +155,9 @@ function renderSpecRangeSection(rows, article) {
     </div>`;
     })
     .join("\n");
-  return `  <section class="article-section">
-    <h2 class="section-heading">${escapeHtml(article.specHeading)}</h2>
-    <p class="article-note">${escapeHtml(article.specNote)}</p>
+  return `  <section class="sec article-section" id="s-range">
+    <h2 class="sec-h">${escapeHtml(article.specHeading)}</h2>
+    <p class="sec-lead">${escapeHtml(article.specNote)}</p>
 ${blocks}
   </section>`;
 }
@@ -173,6 +174,7 @@ function renderArticlePage({ article, rows, siteBaseUrl, today }) {
       ? `いちばん高い${escapeHtml(last.name)}(1枚あたり${yen(last.perLens)}円)とは、両目で1年使うと約${yen(last.yearCost - cheapest.yearCost)}円の差になります。`
       : "");
 
+  const color = TYPE_COLORS[article.navLabel.replace("ワンデー", "")] || "#1A63AD";
   const otherArticles = articles
     .filter((a) => a.slug !== article.slug)
     .map((a) => `<a href="/hikaku/${a.slug}/">${escapeHtml(a.navLabel)}の最安値比較</a>`)
@@ -226,63 +228,80 @@ function renderArticlePage({ article, rows, siteBaseUrl, today }) {
 <meta property="og:title" content="${escapeHtml(article.title)}" />
 <meta property="og:description" content="${escapeHtml(article.metaDescription)}" />
 <meta property="og:url" content="${escapeHtml(canonical)}" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/style.css" />
+${renderHeadAssets()}
 ${jsonLd}
 </head>
-<body>
+<body class="site">
 
-<div class="wrap">
+${renderTopStrip(`${monthDay(today)} 更新`)}
+${renderSiteHeader()}
 
-  <header class="top">
+<nav class="site-crumb" aria-label="パンくずリスト"><div class="site-inner"><a href="/">トップ</a><span class="sep">›</span><span>${escapeHtml(article.navLabel)}の最安値比較</span></div></nav>
+
+<section class="p-band a-band">
+<div class="site-inner">
+  <div class="p-band-text">
+    <span class="p-tag" style="color:${color}">${escapeHtml(article.navLabel)}・${rows.length}商品を比較</span>
     <h1>${escapeHtml(article.title)}</h1>
-    <p class="subtitle">${escapeHtml(article.lead)}</p>
-  </header>
+    <p class="p-band-sub">${escapeHtml(article.lead)}</p>
+  </div>
+</div>
+</section>
 
-  <nav class="breadcrumb" aria-label="パンくずリスト">
-    <a href="/">ホーム</a><span class="sep">&gt;</span><span>${escapeHtml(article.navLabel)}の最安値比較</span>
-  </nav>
+<div class="site-body">
+<main class="site-main">
 
-  <section class="conclusion" aria-label="本日の結論">
-    <p class="conclusion-label">本日の結論</p>
-    <p class="conclusion-text">${conclusion}</p>
+  <section class="sec" id="s-best">
+    <h2 class="sec-h">本日の最安値</h2>
+    <div class="best-box"><p>${conclusion}</p><a class="btn-orange" href="${cheapest.url}">${escapeHtml(cheapest.name)}の最安値を見る →</a></div>
   </section>
 
-  <section class="article-section">
-    <h2 class="section-heading">1枚あたりの最安値ランキング(${monthDay(today)}更新)</h2>
-    <p class="article-note">楽天市場・Yahoo!ショッピングのすべての箱数(まとめ買い)の中から、1枚あたりがいちばん安い買い方を商品ごとに選んで比べています。商品名を押すと、箱数別・ショップ別の詳しい価格を見られます。</p>
+  <section class="sec" id="s-rank">
+    <h2 class="sec-h">1枚あたりの最安値ランキング<span class="sec-note">${monthDay(today)}更新</span></h2>
+    <p class="sec-lead">楽天市場・Yahoo!ショッピングのすべての箱数(まとめ買い)の中から、1枚あたりがいちばん安い買い方を商品ごとに選んで比べています。商品名を押すと、箱数別・ショップ別の詳しい価格を見られます。</p>
 ${renderRankingTable(rows)}
   </section>
 
-  <section class="article-section">
-    <h2 class="section-heading">両目で1年使った場合の費用の目安</h2>
-    <p class="article-note">本日の1枚あたりの最安値で、両目に毎日1枚ずつ、1年間(730枚)使ったときの金額です。実際の金額は、買うタイミングやポイント還元、使う日数によって変わります。</p>
+  <section class="sec" id="s-year">
+    <h2 class="sec-h">両目で1年使った場合の費用の目安</h2>
+    <p class="sec-lead">本日の1枚あたりの最安値で、両目に毎日1枚ずつ、1年間(730枚)使ったときの金額です。実際の金額は、買うタイミングやポイント還元、使う日数によって変わります。</p>
 ${renderYearCostTable(rows)}
   </section>
 
-  <section class="article-section">
-    <h2 class="section-heading">スペックの比較</h2>
-    <p class="article-note">素材・含水率・酸素透過率・UVカットの有無です(メーカー公式・販売店の情報をもとに掲載)。最新の仕様は、各メーカーの公式サイトでご確認ください。</p>
+  <section class="sec" id="s-spec">
+    <h2 class="sec-h">スペックの比較</h2>
+    <p class="sec-lead">素材・含水率・酸素透過率・UVカットの有無です(メーカー公式・販売店の情報をもとに掲載)。最新の仕様は、各メーカーの公式サイトでご確認ください。</p>
 ${renderSpecTable(rows)}
   </section>
 
 ${renderSpecRangeSection(rows, article)}
 
-  <section class="article-section article-guide">
-    <h2 class="section-heading">${escapeHtml(article.guideHeading)}</h2>
+  <section class="sec article-guide" id="s-guide">
+    <h2 class="sec-h">${escapeHtml(article.guideHeading)}</h2>
 ${article.guideHtml}
   </section>
 
-  <section class="trust" aria-label="当サイトについて">
-    <p>コンタクトレンズは高度管理医療機器です。目の健康のため、購入前に眼科で検査を受け、その後も定期的に検診を受けてください。</p>
-    <p>価格は楽天市場・Yahoo!ショッピングを毎日調べた時点のもので、実際の購入時の価格・送料・在庫とは異なる場合があります。最新の情報は各ショップのページでご確認ください。【広告】本サイトは広告を含みます。</p>
-    <p>ほかのタイプの比較:${otherArticles}</p>
-    <p>このサイトの運営者や、価格の調べ方については<a href="/about/">運営者情報</a>をご覧ください。<a href="/">トップページへ →</a></p>
-  </section>
+  <p class="updated-small">価格は楽天市場・Yahoo!ショッピングを毎日調べた時点のもので、実際の購入時の価格・送料・在庫とは異なる場合があります。最新の情報は各ショップのページでご確認ください。【広告】本サイトは広告を含みます。</p>
 
+</main>
+
+<aside class="site-side">
+  <nav class="side-box" aria-label="この比較の商品">
+    <p class="side-h" style="background:${color}">${escapeHtml(article.navLabel)}${rows.length}商品</p>
+${rows.map((r) => `    <a class="side-link" href="${r.url}"><span>${productNameHtml(r.name)}</span><span class="p">${yen(r.perLens)}円</span></a>`).join("\n")}
+  </nav>
+  <nav class="side-box" aria-label="ほかのタイプ">
+    <p class="side-h">ほかのタイプを比べる</p>
+${articles.filter((a) => a.slug !== article.slug).map((a) => `    <a class="side-link" href="/hikaku/${a.slug}/">${escapeHtml(a.navLabel)}<span>›</span></a>`).join("\n")}
+    <a class="side-more" href="/#list">全商品の一覧 →</a>
+  </nav>
+  <div class="side-exp"><p class="side-h">運営者の体験</p><div>運営者は、メダリストワンデープラスを長年愛用しています。<br><a href="/medalist-saiyasu/#s-exp" style="font-weight:700">体験談を読む →</a></div></div>
+  <div class="side-note">コンタクトレンズは高度管理医療機器です。目の健康のため、購入前に眼科で検査を受け、その後も定期的に検診を受けてください。運営者や価格の調べ方は<a href="/about/">運営者情報</a>をご覧ください。</div>
+</aside>
 </div>
+
+${renderSiteFooter(products)}
+
 </body>
 </html>
 `;
