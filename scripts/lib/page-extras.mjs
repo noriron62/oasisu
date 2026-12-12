@@ -244,17 +244,19 @@ ${spec.list.map((x) => `      <dt>${escapeHtml(x.label)}</dt><dd>${escapeHtml(x.
  */
 export function renderLensSpecSection(product) {
   const name = escapeHtml(product.shortName || product.siteName);
+  const type = product.specs && product.specs.type;
+  const what = type === "乱視用" ? "度数・乱視軸の範囲" : type === "遠近両用" ? "度数・加入度数の範囲" : "度数の範囲";
   if (product.lensSpec) {
     return `  <section class="lens-spec" aria-label="度数・規格">
-    <h2 class="section-heading">${name}の度数・乱視軸の範囲</h2>
+    <h2 class="section-heading">${name}の${what}</h2>
     <p class="article-note">ご自身の度数(処方箋やいま使っているレンズの箱に書かれている値)が、この商品にあるかを確認できます。</p>
     ${renderLensSpecBody(product.lensSpec)}
   </section>`;
   }
   if (product.officialProductUrl) {
     return `  <section class="lens-spec" aria-label="度数・規格">
-    <h2 class="section-heading">${name}の度数・乱視軸の範囲</h2>
-    <p class="article-note">作られている度数や乱視軸の範囲は、<a href="${escapeHtml(product.officialProductUrl)}" target="_blank" rel="noopener">メーカー公式の製品ページ</a>(添付文書)でご確認ください。</p>
+    <h2 class="section-heading">${name}の${what}</h2>
+    <p class="article-note">作られている${what}は、<a href="${escapeHtml(product.officialProductUrl)}" target="_blank" rel="noopener">メーカー公式の製品ページ</a>(添付文書)でご確認ください。</p>
   </section>`;
   }
   return "";

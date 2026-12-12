@@ -48,6 +48,17 @@ export const products = [
       type: "標準（近視）", // 標準（近視）/乱視用/遠近両用
     },
     shortName: "ワンデーアキュビューオアシス", // トップページの商品カード・フッターで使う短い正式名称
+    // 度数・規格(メーカー公式の製品ページで2026-12-12に確認)
+    lensSpec: {
+      source: { name: "アキュビュー公式 製品ページ", url: "https://www.acuvue.com/ja-jp/products/acuvue-oasys-1-day/" },
+      checkedOn: "2026年12月",
+      bc: "9.0mm / 8.5mm",
+      dia: "14.3mm",
+      list: [
+        { label: "BC 9.0mmの度数", value: "-0.50D〜-6.00D(0.25Dステップ)、-6.50D〜-12.00D(0.50Dステップ)、+0.50D〜+5.00D(0.25Dステップ)" },
+        { label: "BC 8.5mmの度数", value: "-0.50D〜-6.00D(0.25Dステップ)、-6.50D〜-12.00D(0.50Dステップ)" },
+      ],
+    },
 
     /** 商品名が「ワンデーアキュビューオアシス」（乱視用ではない）であることを確認する */
     isCorrectProduct(name) {
@@ -366,6 +377,17 @@ export const products = [
       type: "標準（近視）", // 標準（近視）/乱視用/遠近両用
     },
     shortName: "ワンデーアキュビューモイスト", // トップページの商品カード・フッターで使う短い正式名称
+    // 度数・規格(メーカー公式の製品ページで2026-12-12に確認)
+    lensSpec: {
+      source: { name: "アキュビュー公式 製品ページ", url: "https://www.acuvue.com/ja-jp/products/acuvue-moist-1-day/" },
+      checkedOn: "2026年12月",
+      bc: "9.0mm / 8.5mm",
+      dia: "14.2mm",
+      list: [
+        { label: "BC 9.0mmの度数", value: "-0.50D〜-6.00D(0.25Dステップ)、-6.50D〜-12.00D(0.50Dステップ)、+0.50D〜+5.00D(0.25Dステップ)" },
+        { label: "BC 8.5mmの度数", value: "-0.50D〜-6.00D(0.25Dステップ)、-6.50D〜-12.00D(0.50Dステップ)" },
+      ],
+    },
     // 運営者本人の使用体験(2026-12に本人から聞き取った内容のみで構成)
     experience: {
       heading: "運営者がワンデーアキュビューモイストを使っていたときのこと",
@@ -711,6 +733,16 @@ export const products = [
       type: "標準（近視）", // 標準（近視）/乱視用/遠近両用
     },
     shortName: "プロクリアワンデー", // トップページの商品カード・フッターで使う短い正式名称
+    // 度数・規格(メーカー公式の製品ページで2026-12-12に確認)
+    lensSpec: {
+      source: { name: "クーパービジョン公式 製品ページ", url: "https://coopervision.jp/contact-lenses/proclear/proclear-1day" },
+      checkedOn: "2026年12月",
+      bc: "8.7mm",
+      dia: "14.2mm",
+      list: [
+        { label: "球面度数", value: "-0.25D〜-6.00D(0.25Dステップ)、-6.50D〜-12.00D(0.50Dステップ)" },
+      ],
+    },
     // 処方箋不要ショップのセクションを新設した分、ページが長くなりすぎない
     // よう、楽天/Yahoo!ランキングは各ベスト3に絞る
     rankingTopN: 3,
@@ -1002,6 +1034,17 @@ export const products = [
       type: "標準（近視）", // 標準（近視）/乱視用/遠近両用
     },
     shortName: "シードワンデーピュアうるおいプラス", // トップページの商品カード・フッターで使う短い正式名称
+    // 度数・規格(メーカー公式の製品ページで2026-12-12に確認)
+    lensSpec: {
+      source: { name: "シード公式 製品ページ", url: "https://www.seed.co.jp/products/contact/soft/1daypure_up.html" },
+      checkedOn: "2026年12月",
+      bc: "8.80mm",
+      dia: "14.2mm",
+      list: [
+        { label: "度数", value: "+8.00D〜+5.50D(0.50Dステップ)、+5.00D〜+0.50D(0.25Dステップ)、±0.00D、-0.50D〜-6.00D(0.25Dステップ)、-6.50D〜-16.00D(0.50Dステップ)" },
+      ],
+      notes: ["96枚パックは、-0.50D〜-6.00D(0.25Dステップ)、-6.50D〜-10.00D(0.50Dステップ)"],
+    },
     lensesPerBox: 32, // シードは1箱32枚入りのため、「1箱あたり」表示の基準を32枚にする
 
     /** 商品名が「シード ワンデーピュアうるおいプラス」（乱視用・マルチフォーカルではない）であることを確認する */
@@ -1189,6 +1232,17 @@ export const products = [
       type: "遠近両用", // 標準（近視）/乱視用/遠近両用
     },
     shortName: "ワンデーアキュビューモイスト マルチフォーカル 遠近両用", // トップページの商品カード・フッターで使う短い正式名称
+    // 度数・規格(メーカー公式の製品ページで2026-12-12に確認)
+    lensSpec: {
+      source: { name: "アキュビュー公式 製品ページ", url: "https://www.acuvue.com/ja-jp/products/acuvue-moist-multifocal/" },
+      checkedOn: "2026年12月",
+      bc: "8.4mm",
+      dia: "14.3mm",
+      list: [
+        { label: "度数", value: "+5.00D〜-9.00D(0.25Dステップ)" },
+        { label: "加入度数", value: "Low(+0.75D〜+1.25D)、Mid(+1.50D〜+1.75D)、High(+2.00D〜+2.50D)" },
+      ],
+    },
 
     /** 商品名が「ワンデーアキュビューモイスト マルチフォーカル(遠近両用)」であることを確認する */
     isCorrectProduct(name) {
@@ -1576,6 +1630,8 @@ export const products = [
       type: "標準（近視）", // 標準（近視）/乱視用/遠近両用
     },
     shortName: "メダリストワンデープラス", // トップページの商品カード・フッターで使う短い正式名称
+    // 公式ページでは規格(度数)がテキストで確認できなかったため、公式ページへの案内だけ出す
+    officialProductUrl: "https://www.bausch.co.jp/our-products/contact-lenses/lenses-for-short-sighted/medalist-one-day-plus/",
     // 運営者本人の使用体験(2026-12に本人から聞き取った内容のみで構成)
     experience: {
       heading: "運営者がメダリストワンデープラスを長年使って感じていること",
@@ -1981,6 +2037,17 @@ export const products = [
       type: "遠近両用", // 標準（近視）/乱視用/遠近両用
     },
     shortName: "プロクリアワンデー マルチフォーカル(遠近両用)", // トップページの商品カード・フッターで使う短い正式名称
+    // 度数・規格(メーカー公式の製品ページで2026-12-12に確認)
+    lensSpec: {
+      source: { name: "クーパービジョン公式 製品ページ", url: "https://coopervision.jp/contact-lenses/proclear/proclear-1day-multifocal" },
+      checkedOn: "2026年12月",
+      bc: "8.7mm",
+      dia: "14.2mm",
+      list: [
+        { label: "球面度数", value: "+5.00D〜-6.00D(0.25Dステップ)、-6.50D〜-10.00D(0.50Dステップ)" },
+        { label: "加入度数", value: "+1.50D" },
+      ],
+    },
     // 処方箋不要ショップのセクションがある分、ページが長くなりすぎないよう
     // 楽天/Yahoo!ランキングは各ベスト3に絞る（通常版プロクリアと同じ方針）
     rankingTopN: 3,
@@ -2234,6 +2301,8 @@ export const products = [
       type: "標準（近視）", // 標準（近視）/乱視用/遠近両用
     },
     shortName: "デイリーズアクティブ", // トップページの商品カード・フッターで使う短い正式名称
+    // 公式ページでは規格(度数)がテキストで確認できなかったため、公式ページへの案内だけ出す
+    officialProductUrl: "https://www.myalcon.com/jp/contact-lenses/daily/dailies-active/",
 
     /** 商品名が「デイリーズアクティブ」（トータルワン・プレシジョンワン等の別ラインではない）であることを確認する */
     isCorrectProduct(name) {
@@ -2435,6 +2504,8 @@ export const products = [
       type: "標準（近視）", // 標準（近視）/乱視用/遠近両用
     },
     shortName: "プレシジョンワン", // トップページの商品カード・フッターで使う短い正式名称
+    // 公式ページでは規格(度数)がテキストで確認できなかったため、公式ページへの案内だけ出す
+    officialProductUrl: "https://www.myalcon.com/jp/contact-lenses/daily/precision1/",
     // 処方箋不要ショップのセクションを新設した分、ページが長くなりすぎない
     // よう、楽天/Yahoo!ランキングは各ベスト3に絞る
     rankingTopN: 3,
@@ -3012,6 +3083,8 @@ export const products = [
     brand: "アルコン", // トップページのブランド別グルーピングに使用
     brandKey: "alcon",
     shortName: "デイリーズトータルワン", // トップページの商品カード・フッターで使う短い正式名称
+    // 公式ページでは規格(度数)がテキストで確認できなかったため、公式ページへの案内だけ出す
+    officialProductUrl: "https://www.myalcon.com/jp/contact-lenses/daily/dailies-total1/",
     // 処方箋不要ショップのセクションがある分、ページが長くなりすぎないよう
     // 楽天/Yahoo!ランキングは各ベスト3に絞る
     rankingTopN: 3,
@@ -3344,6 +3417,17 @@ export const products = [
     brandKey: "seed",
     lensesPerBox: 32, // シードは1箱32枚入りのため、「1箱あたり」表示の基準を32枚にする
     shortName: "シードワンデーピュアマルチステージ 遠近両用", // トップページの商品カード・フッターで使う短い正式名称
+    // 度数・規格(メーカー公式の製品ページで2026-12-12に確認)
+    lensSpec: {
+      source: { name: "シード公式 製品ページ", url: "https://www.seed.co.jp/products/contact/soft/multistage.html" },
+      checkedOn: "2026年12月",
+      bc: "8.80mm",
+      dia: "14.2mm",
+      list: [
+        { label: "度数", value: "+5.00D〜-10.00D(0.25Dステップ)" },
+        { label: "加入度数", value: "[A] +0.75、[B] +1.50" },
+      ],
+    },
 
     // トップページのスペック比較表に使用(メーカー公式・販売店情報を確認のうえ設定)
     specs: {
@@ -3538,6 +3622,8 @@ export const products = [
     brand: "ボシュロム", // トップページのブランド別グルーピングに使用
     brandKey: "bausch",
     shortName: "バイオトゥルーワンデー", // トップページの商品カード・フッターで使う短い正式名称
+    // 公式ページでは規格(度数)がテキストで確認できなかったため、公式ページへの案内だけ出す
+    officialProductUrl: "https://www.bausch.co.jp/our-products/contact-lenses/lenses-for-short-sighted/biotrue-one-day/",
 
     // トップページのスペック比較表に使用(メーカー公式・販売店情報を確認のうえ設定)
     specs: {
@@ -3894,6 +3980,8 @@ export const products = [
     brand: "ボシュロム", // トップページのブランド別グルーピングに使用
     brandKey: "bausch",
     shortName: "バイオトゥルーワンデーマルチフォーカル(遠近両用)", // トップページの商品カード・フッターで使う短い正式名称
+    // 公式ページでは規格(度数)がテキストで確認できなかったため、公式ページへの案内だけ出す
+    officialProductUrl: "https://www.bausch.co.jp/our-products/contact-lenses/lenses-for-presbyopia/biotrue-one-day-multifocal/",
 
     // トップページのスペック比較表に使用(メーカー公式・販売店情報を確認のうえ設定)
     specs: {

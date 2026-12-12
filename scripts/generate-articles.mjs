@@ -136,7 +136,7 @@ ${body}
 }
 
 /** 度数・乱視軸の範囲(公式情報で確認できた商品は規格、できなかった商品は公式ページへの案内) */
-function renderSpecRangeSection(rows) {
+function renderSpecRangeSection(rows, article) {
   // 公式情報で規格を確認できた商品を先に、公式ページへの案内だけの商品を後に並べる
   const targets = [
     ...rows.filter((r) => r.product.lensSpec),
@@ -147,7 +147,7 @@ function renderSpecRangeSection(rows) {
     .map((r) => {
       const inner = r.product.lensSpec
         ? renderLensSpecBody(r.product.lensSpec)
-        : `<p class="article-note">度数・乱視軸の範囲は、<a href="${escapeHtml(r.product.officialProductUrl)}" target="_blank" rel="noopener">メーカー公式の製品ページ</a>(添付文書)でご確認ください。</p>`;
+        : `<p class="article-note">作られている度数の範囲は、<a href="${escapeHtml(r.product.officialProductUrl)}" target="_blank" rel="noopener">メーカー公式の製品ページ</a>(添付文書)でご確認ください。</p>`;
       return `    <div class="spec-block">
       <h3 class="spec-title"><a href="${r.url}">${escapeHtml(r.name)}</a></h3>
       ${inner}
@@ -155,8 +155,8 @@ function renderSpecRangeSection(rows) {
     })
     .join("\n");
   return `  <section class="article-section">
-    <h2 class="section-heading">度数・乱視軸の範囲(メーカー公式情報)</h2>
-    <p class="article-note">乱視用は、作られている乱視の度数(CYL)と軸(AX)が商品ごとに違います。ご自身の度数がある商品かどうかを確認してください。</p>
+    <h2 class="section-heading">${escapeHtml(article.specHeading)}</h2>
+    <p class="article-note">${escapeHtml(article.specNote)}</p>
 ${blocks}
   </section>`;
 }
@@ -268,7 +268,7 @@ ${renderYearCostTable(rows)}
 ${renderSpecTable(rows)}
   </section>
 
-${renderSpecRangeSection(rows)}
+${renderSpecRangeSection(rows, article)}
 
   <section class="article-section article-guide">
     <h2 class="section-heading">${escapeHtml(article.guideHeading)}</h2>
