@@ -60,14 +60,14 @@ export function renderConclusionSection({ productName, overallBest, unitLabel, h
 
   let rxFreeSentence = "";
   if (rxFreeBest) {
-    rxFreeSentence = `<p class="conclusion-note">処方箋不要のショップでは、${escapeHtml(rxFreeBest.shop)}の${escapeHtml(rxFreeBest.unitLabel)}が1枚あたり${yen(rxFreeBest.unitPrice)}円です。</p>`;
+    rxFreeSentence = `<p style="font-size:13px;color:#4A6378">処方箋不要のショップでは、${escapeHtml(rxFreeBest.shop)}の${escapeHtml(rxFreeBest.unitLabel)}が1枚あたり${yen(rxFreeBest.unitPrice)}円です。</p>`;
   }
 
-  return `  <section class="conclusion" aria-label="本日の結論">
-    <p class="conclusion-label">本日の結論</p>
-    <p class="conclusion-text">${sentence}</p>
-    ${rxFreeSentence}
-  </section>`;
+  return `<div class="best-box">
+      <p>${sentence}</p>
+      ${rxFreeSentence}
+      <a class="btn-orange" href="${escapeHtml(overallBest.url)}" target="_blank" rel="noopener sponsored">このショップで見る →</a>
+    </div>`;
 }
 
 /** 1つの比較単位の中で、楽天・Yahoo!・その他のショップのうち最も安いもの */
@@ -168,27 +168,20 @@ export function renderFaqSection({ productName, unitResults, otherShopsRankedByU
     )
     .join("\n");
 
-  return `  <section class="faq" aria-label="よくある質問">
-    <h2 class="section-heading">${name}のよくある質問</h2>
-${items}
-  </section>`;
+  return items;
 }
 
 /**
  * 3. 信頼性の情報(ページ下部)
  * hasEyeCareNotice: 商品紹介文にすでに眼科の案内がある場合は、重ねて表示しない
  */
-export function renderTrustSection({ brandKey, hasEyeCareNotice }) {
+export function renderTrustSection({ brandKey }) {
+  // 新デザインではサイドバーの注意書きとして表示する(眼科の案内・メーカー公式・運営者情報)
   const maker = MAKER_OFFICIAL_SITES[brandKey];
-  const notice = hasEyeCareNotice
-    ? ""
-    : `    <p>コンタクトレンズは高度管理医療機器です。目の健康のため、購入前に眼科で検査を受け、その後も定期的に検診を受けてください。</p>\n`;
   const makerLink = maker
-    ? `    <p>製品の詳しい仕様や正しい使い方は、メーカー公式サイトをご確認ください:<a href="${escapeHtml(maker.url)}" target="_blank" rel="noopener">${escapeHtml(maker.name)} 公式サイト</a></p>\n`
+    ? `製品の詳しい仕様や正しい使い方は、<a href="${escapeHtml(maker.url)}" target="_blank" rel="noopener">${escapeHtml(maker.name)} 公式サイト</a>でご確認ください。`
     : "";
-  return `  <section class="trust" aria-label="当サイトについて">
-${notice}${makerLink}    <p>このサイトの運営者や、価格の調べ方については<a href="/about/">運営者情報</a>をご覧ください。</p>
-  </section>`;
+  return `<div class="side-note">コンタクトレンズは高度管理医療機器です。購入前に眼科で検査を受け、定期的に検診を受けてください。${makerLink}運営者や価格の調べ方は<a href="/about/">運営者情報</a>をご覧ください。</div>`;
 }
 
 /**
@@ -207,8 +200,8 @@ export function renderExperienceSection(experience) {
   const related = experience.relatedLink
     ? `    <p class="experience-related"><a href="${escapeHtml(experience.relatedLink.href)}">${escapeHtml(experience.relatedLink.text)}</a></p>\n`
     : "";
-  return `  <section class="experience" aria-label="運営者の体験">
-    <h2 class="section-heading">${escapeHtml(experience.heading)}</h2>
+  return `  <section class="sec experience" id="s-exp" aria-label="運営者の体験">
+    <h2 class="sec-h">${escapeHtml(experience.heading)}</h2>
 ${rows}
 ${related}    <p class="experience-note">※ つけ心地や見え方には個人差があります。ご自身に合うかどうかは、眼科で相談してください。</p>
   </section>`;
@@ -247,15 +240,15 @@ export function renderLensSpecSection(product) {
   const type = product.specs && product.specs.type;
   const what = type === "乱視用" ? "度数・乱視軸の範囲" : type === "遠近両用" ? "度数・加入度数の範囲" : "度数の範囲";
   if (product.lensSpec) {
-    return `  <section class="lens-spec" aria-label="度数・規格">
-    <h2 class="section-heading">${name}の${what}</h2>
+    return `  <section class="sec lens-spec" id="s-spec" aria-label="度数・規格">
+    <h2 class="sec-h">${what}</h2>
     <p class="article-note">ご自身の度数(処方箋やいま使っているレンズの箱に書かれている値)が、この商品にあるかを確認できます。</p>
     ${renderLensSpecBody(product.lensSpec)}
   </section>`;
   }
   if (product.officialProductUrl) {
-    return `  <section class="lens-spec" aria-label="度数・規格">
-    <h2 class="section-heading">${name}の${what}</h2>
+    return `  <section class="sec lens-spec" id="s-spec" aria-label="度数・規格">
+    <h2 class="sec-h">${what}</h2>
     <p class="article-note">作られている${what}は、<a href="${escapeHtml(product.officialProductUrl)}" target="_blank" rel="noopener">メーカー公式の製品ページ</a>(添付文書)でご確認ください。</p>
   </section>`;
   }

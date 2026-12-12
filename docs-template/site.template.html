@@ -25,106 +25,98 @@
 <meta property="og:url" content="{{CANONICAL_URL}}" />
 <meta property="og:image" content="{{CANONICAL_URL}}images/banner.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css" />
-{{THEME_STYLE}}
+{{HEAD_ASSETS}}
 {{JSON_LD}}
 </head>
-<body>
+<body class="site">
 
-<img class="title-banner" src="images/banner.jpg" alt="{{PAGE_TITLE}}" />
+{{TOP_STRIP}}
+{{SITE_HEADER}}
 
-<div class="wrap">
+<nav class="site-crumb" aria-label="パンくずリスト"><div class="site-inner">{{BREADCRUMB}}</div></nav>
 
-  <header class="top">
-    <span class="eyebrow">Daily Price Check</span>
-    <h1>{{PAGE_TITLE}}</h1>
-    <p class="subtitle">{{SUBTITLE}}</p>
-  </header>
+<section class="p-band">
+<div class="site-inner">
+  <img class="p-band-img" src="{{BAND_IMG}}" alt="{{IMG_ALT}}の箱" />
+  <div class="p-band-text">
+    <span class="p-tag" style="color:{{TAG_COLOR}}">{{TAG_TEXT}}</span>
+    <h1><span>{{H1_LINE1}}</span><span>{{H1_LINE2}}</span></h1>
+    <p class="p-band-sub">{{SUBTITLE}}</p>
+  </div>
+  {{STATS}}
+</div>
+</section>
 
-{{BREADCRUMB_HTML}}
+<div class="site-body">
+<main class="site-main">
 
-{{CONCLUSION_SECTION}}
-
-  <section class="value-explainer" aria-label="お得な比較単位について">
-{{PRODUCT_INTRO}}
+  <section class="sec" id="s-best">
+    <h2 class="sec-h">本日の最安値</h2>
+    {{CONCLUSION}}
+    <p class="updated-small">{{UPDATED_TEXT}}</p>
+    {{RX_FREE_SECTION}}
   </section>
 
-  <!-- 商品写真セクション：ここの画像はご自身で用意したものに差し替えてください -->
-  <section class="product-photos" aria-label="商品写真">
-    <figure>
-      <img src="images/product-1.jpg" alt="{{PAGE_TITLE}} 本体" loading="lazy" />
-    </figure>
-    <figure>
-      <img src="images/product-2.jpg" alt="{{PAGE_TITLE}} パッケージ" loading="lazy" />
-    </figure>
-    <figure>
-      <img src="images/product-3.jpg" alt="{{PAGE_TITLE}} レンズ拡大" loading="lazy" />
-    </figure>
-  </section>
-
-  <p class="updated">{{UPDATED_TEXT}}</p>
-
-  {{RX_FREE_SECTION}}
-
-  {{HERO_SECTION}}
-
+  <section class="sec" id="s-units">
+    <h2 class="sec-h">箱数別の最安値<span class="sec-note">各モールの1位を表示</span></h2>
+    {{UNIT_SUMMARY}}
+    <details class="more">
+      <summary>箱数ごとのトップ5をすべて見る</summary>
+      <div class="more-body">
 {{UNITS_HTML}}
-
-{{PRICE_HISTORY_SECTION}}
-
-  <section class="product-info" aria-label="商品情報">
-    <h2 class="section-heading">{{PRODUCT_INFO_HEADING}}</h2>
-
-    <div class="product-info-body">
-      <img class="product-info-image" src="{{PRODUCT_INFO_IMAGE}}" alt="{{PAGE_TITLE}}" loading="lazy" />
-
-      <div class="product-info-text">
-{{PRODUCT_INFO_HTML}}
       </div>
+    </details>
+    <div class="value-explainer">
+{{PRODUCT_INTRO}}
     </div>
+  </section>
+
+  <section class="sec" id="s-history">
+    <h2 class="sec-h">価格推移</h2>
+{{PRICE_HISTORY}}
+  </section>
+
+  <section class="sec" id="s-about">
+    <h2 class="sec-h">{{PRODUCT_INFO_HEADING}}</h2>
+    <div class="photos3">
+      <figure><img src="images/product-1.jpg" alt="{{IMG_ALT}} パッケージ" loading="lazy" /></figure>
+      <figure><img src="images/product-2.jpg" alt="{{IMG_ALT}} 商品写真2" loading="lazy" /></figure>
+      <figure><img src="images/product-3.jpg" alt="{{IMG_ALT}} 商品写真3" loading="lazy" /></figure>
+    </div>
+{{PRODUCT_INFO_HTML}}
   </section>
 
 {{EXPERIENCE_SECTION}}
 
 {{LENS_SPEC_SECTION}}
 
-{{ARTICLE_LINK_SECTION}}
+  <section class="sec faq" id="s-faq">
+    <h2 class="sec-h">よくある質問</h2>
+{{FAQ_ITEMS}}
+  </section>
 
-{{FAQ_SECTION}}
-
-  <footer class="bottom">
-    <p class="ad-disclosure">【広告】本サイトは広告を含みます。</p>
-    価格は楽天市場／Yahoo!ショッピングを毎日価格を調査比較して、「{{PAGE_TITLE}}」の最安値価格の情報を提示しています。<br />
-    表示価格は毎日更新していますが、調べた時点のものなので、実際の購入時点の価格・送料・在庫状況とは異なる場合があります。最新の情報は各ショップのページでご確認ください。
-  </footer>
-
-  <section class="reviews" aria-label="口コミ情報">
-    <h2 class="section-heading">口コミ情報</h2>
-    <p class="reviews-lead">
-      実際に使用した方のレビューが気になる方は、各ショップの商品ページに
-      掲載されている口コミもあわせてご確認ください（本ページではレビュー本文の
-      転載は行わず、各ショップの商品ページへのリンクのみをご案内しています）。
-    </p>
+  <section class="sec reviews" id="s-reviews">
+    <h2 class="sec-h">口コミ</h2>
+    <p class="reviews-lead">実際に使用した方のレビューは、各ショップの商品ページでご確認ください(本ページではレビュー本文の転載は行わず、リンクのみをご案内しています)。</p>
     <ul class="review-links">
 {{REVIEW_LINKS}}
     </ul>
   </section>
 
-  <footer class="sitemap">
-    <div>
-      <h3>取り扱い商品一覧</h3>
-      <div class="links">
-{{PRODUCT_LIST_FOOTER_HTML}}
-      </div>
-    </div>
-    <a class="op-link" href="/">トップページへ →</a>
-  </footer>
+</main>
 
-{{TRUST_SECTION}}
-
+<aside class="site-side">
+  <nav class="side-box" aria-label="このページの目次">
+    <p class="side-h">このページの目次</p>
+{{SIDE_TOC}}
+  </nav>
+{{SIDE_SAME_TYPE}}
+{{SIDE_EXPERIENCE}}
+{{SIDE_NOTE}}
+</aside>
 </div>
+
+{{SITE_FOOTER}}
+
 </body>
 </html>
