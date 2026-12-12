@@ -190,3 +190,26 @@ export function renderTrustSection({ brandKey, hasEyeCareNotice }) {
 ${notice}${makerLink}    <p>このサイトの運営者や、価格の調べ方については<a href="/about/">運営者情報</a>をご覧ください。</p>
   </section>`;
 }
+
+/**
+ * 4. 運営者の使用体験(products.config.mjs の experience がある商品だけ表示)
+ */
+export function renderExperienceSection(experience) {
+  if (!experience || !experience.items || experience.items.length === 0) return "";
+  const rows = experience.items
+    .map(
+      (it) => `    <div class="experience-item">
+      <p class="experience-label">${escapeHtml(it.label)}</p>
+      <p class="experience-text">${escapeHtml(it.text)}</p>
+    </div>`
+    )
+    .join("\n");
+  const related = experience.relatedLink
+    ? `    <p class="experience-related"><a href="${escapeHtml(experience.relatedLink.href)}">${escapeHtml(experience.relatedLink.text)}</a></p>\n`
+    : "";
+  return `  <section class="experience" aria-label="運営者の体験">
+    <h2 class="section-heading">${escapeHtml(experience.heading)}</h2>
+${rows}
+${related}    <p class="experience-note">※ つけ心地や見え方には個人差があります。ご自身に合うかどうかは、眼科で相談してください。</p>
+  </section>`;
+}
