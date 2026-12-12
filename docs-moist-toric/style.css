@@ -1187,3 +1187,37 @@ footer.sitemap .op-link { font-size: 12px; color: var(--teal); font-weight: 700;
 }
 .trust p { margin: 0 0 6px; }
 .trust a { color: var(--teal); }
+
+/* ---- タイプ別の比較記事(/hikaku/〜/) ---- */
+.article-section { margin: 32px 0; }
+.article-note { font-size: 13px; line-height: 1.8; color: var(--ink-soft); margin: 0 0 12px; }
+.article-guide p { font-size: 14px; line-height: 1.9; color: var(--ink); }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.article-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  background: var(--surface);
+  font-size: 13px;
+}
+.article-table th,
+.article-table td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.6;
+}
+.article-table th { background: var(--teal-dim-solid); color: var(--ink); font-weight: 700; white-space: nowrap; }
+.article-table td.num { text-align: right; white-space: nowrap; }
+.article-table a { color: var(--teal); font-weight: 700; }
+.article-table .sub { display: block; font-size: 11px; color: var(--ink-soft); }
+.article-table tbody tr:first-child td { background: var(--gold-dim); }
+
+/* 商品ページから比較記事へのリンク */
+.article-link { margin: 28px 0 0; font-size: 14px; font-weight: 700; }
+.article-link a { color: var(--teal); }
+/* 比較表:スマホで商品名が細切れにならないよう、商品名の列に最低限の幅を確保する */
+.article-table td:first-child.num,
+.article-table th:first-child { width: 3em; }
+.article-table td a { display: inline-block; min-width: 9em; }
