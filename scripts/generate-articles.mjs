@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 import { products } from "./products.config.mjs";
 import { articles } from "./articles.config.mjs";
 import { escapeHtml } from "./lib/common.mjs";
-import { MAKER_OFFICIAL_SITES } from "./lib/page-extras.mjs";
+import { MAKER_OFFICIAL_SITES, renderLensSpecBody } from "./lib/page-extras.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
@@ -135,6 +135,32 @@ ${body}
     </div>`;
 }
 
+/** 度数・乱視軸の範囲(公式情報で確認できた商品は規格、できなかった商品は公式ページへの案内) */
+function renderSpecRangeSection(rows) {
+  // 公式情報で規格を確認できた商品を先に、公式ページへの案内だけの商品を後に並べる
+  const targets = [
+    ...rows.filter((r) => r.product.lensSpec),
+    ...rows.filter((r) => !r.product.lensSpec && r.product.officialProductUrl),
+  ];
+  if (targets.length === 0) return "";
+  const blocks = targets
+    .map((r) => {
+      const inner = r.product.lensSpec
+        ? renderLensSpecBody(r.product.lensSpec)
+        : `<p class="article-note">度数・乱視軸の範囲は、<a href="${escapeHtml(r.product.officialProductUrl)}" target="_blank" rel="noopener">メーカー公式の製品ページ</a>(添付文書)でご確認ください。</p>`;
+      return `    <div class="spec-block">
+      <h3 class="spec-title"><a href="${r.url}">${escapeHtml(r.name)}</a></h3>
+      ${inner}
+    </div>`;
+    })
+    .join("\n");
+  return `  <section class="article-section">
+    <h2 class="section-heading">度数・乱視軸の範囲(メーカー公式情報)</h2>
+    <p class="article-note">乱視用は、作られている乱視の度数(CYL)と軸(AX)が商品ごとに違います。ご自身の度数がある商品かどうかを確認してください。</p>
+${blocks}
+  </section>`;
+}
+
 function renderArticlePage({ article, rows, siteBaseUrl, today }) {
   const canonical = `${siteBaseUrl}/hikaku/${article.slug}/`;
   const cheapest = rows[0];
@@ -241,6 +267,8 @@ ${renderYearCostTable(rows)}
     <p class="article-note">素材・含水率・酸素透過率・UVカットの有無です(メーカー公式・販売店の情報をもとに掲載)。最新の仕様は、各メーカーの公式サイトでご確認ください。</p>
 ${renderSpecTable(rows)}
   </section>
+
+${renderSpecRangeSection(rows)}
 
   <section class="article-section article-guide">
     <h2 class="section-heading">${escapeHtml(article.guideHeading)}</h2>

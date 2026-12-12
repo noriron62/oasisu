@@ -198,6 +198,18 @@ export const products = [
       type: "乱視用", // 標準（近視）/乱視用/遠近両用
     },
     shortName: "ワンデーアキュビューオアシス 乱視用", // トップページの商品カード・フッターで使う短い正式名称
+    // 度数・規格(アキュビュー公式の製品ページの仕様表で2026-12-12に確認)
+    lensSpec: {
+      source: { name: "アキュビュー公式 製品ページ", url: "https://www.acuvue.com/ja-jp/products/acuvue-oasys-1-day-for-astigmatism/" },
+      checkedOn: "2026年12月",
+      bc: "8.5mm",
+      dia: "14.3mm",
+      rows: [
+        { sph: "±0.00D〜-6.00D(0.25Dステップ)", cyl: "-0.75D、-1.25D、-1.75D、-2.25D", axis: "20°、90°、160°、180°" },
+        { sph: "-6.50D〜-9.00D(0.50Dステップ)", cyl: "-0.75D、-1.25D、-1.75D", axis: "20°、90°、160°、180°" },
+        { sph: "+0.25D〜+4.00D(0.25Dステップ)", cyl: "-0.75D、-1.25D、-1.75D", axis: "90°、180°" },
+      ],
+    },
 
     /** 商品名が「ワンデーアキュビューオアシス 乱視用」であることを確認する */
     isCorrectProduct(name) {
@@ -516,6 +528,19 @@ export const products = [
       type: "乱視用", // 標準（近視）/乱視用/遠近両用
     },
     shortName: "ワンデーアキュビューモイスト 乱視用", // トップページの商品カード・フッターで使う短い正式名称
+    // 度数・規格(アキュビュー公式の製品ページの仕様表で2026-12-12に確認)
+    lensSpec: {
+      source: { name: "アキュビュー公式 製品ページ", url: "https://www.acuvue.com/ja-jp/products/acuvue-moist-1-day-astigmatism/" },
+      checkedOn: "2026年12月",
+      bc: "8.5mm",
+      dia: "14.5mm",
+      rows: [
+        { sph: "±0.00D〜-6.00D(0.25Dステップ)", cyl: "-0.75D、-1.25D、-1.75D", axis: "10°、20°、60°、80°、90°、100°、120°、160°、170°、180°" },
+        { sph: "±0.00D〜-6.00D(0.25Dステップ)", cyl: "-2.25D", axis: "20°、90°、160°、180°" },
+        { sph: "-6.50D〜-9.00D(0.50Dステップ)", cyl: "-0.75D、-1.25D、-1.75D", axis: "10°、20°、90°、160°、170°、180°" },
+        { sph: "+0.25D〜+4.00D(0.25Dステップ)", cyl: "-0.75D、-1.25D、-1.75D", axis: "90°、180°" },
+      ],
+    },
 
     /** 商品名が「ワンデーアキュビューモイスト乱視用」であることを確認する */
     isCorrectProduct(name) {
@@ -1339,6 +1364,19 @@ export const products = [
       type: "乱視用", // 標準（近視）/乱視用/遠近両用
     },
     shortName: "シードワンデーピュアうるおいプラス 乱視用", // トップページの商品カード・フッターで使う短い正式名称
+    // 度数・規格(シード公式の製品ページの規格表で2026-12-12に確認。表の書き方をそのまま再現)
+    lensSpec: {
+      source: { name: "シード公式 製品ページ", url: "https://www.seed.co.jp/products/contact/soft/1daypure_up_ranshi.html" },
+      checkedOn: "2026年12月",
+      bc: "8.80mm",
+      dia: "14.2mm",
+      list: [
+        { label: "球面度数", value: "+2.00D〜+0.25D(0.25Dステップ)※1、±0.00D、-0.25D〜-6.00D(0.25Dステップ)、-6.50D〜-10.00D(0.50Dステップ)" },
+        { label: "円柱度数", value: "-0.75D、-1.25D、-1.75D※2、-2.25D※2" },
+        { label: "円柱軸", value: "20°、90°、160°、180°" },
+      ],
+      notes: ["※1 プラス度数(遠視側)は、軸90°・180°のみ", "※2 -1.75D・-2.25Dは、軸180°のみ"],
+    },
     lensesPerBox: 32, // シードは1箱32枚入りのため、「1箱あたり」表示の基準を32枚にする
 
     /** 商品名が「シード ワンデーピュアうるおいプラス 乱視用」であることを確認する */
@@ -1799,6 +1837,8 @@ export const products = [
       type: "乱視用", // 標準（近視）/乱視用/遠近両用
     },
     shortName: "メダリストワンデープラス 乱視用", // トップページの商品カード・フッターで使う短い正式名称
+    // 公式ページでは規格(度数・軸)がテキストで確認できなかったため、公式ページへの案内だけ出す
+    officialProductUrl: "https://www.bausch.co.jp/our-products/contact-lenses/lenses-for-astigmatism/medalist-one-day-plus-for-astigmatism/",
 
     /** 商品名が「メダリストワンデープラス乱視用」（マルチフォーカルではない）であることを確認する */
     isCorrectProduct(name) {
@@ -2718,6 +2758,8 @@ export const products = [
     brand: "アルコン", // トップページのブランド別グルーピングに使用
     brandKey: "alcon",
     shortName: "プレシジョンワン 乱視用", // トップページの商品カード・フッターで使う短い正式名称
+    // 公式ページでは規格(度数・軸)が画像のみでテキストで確認できなかったため、公式ページへの案内だけ出す
+    officialProductUrl: "https://www.myalcon.com/jp/contact-lenses/daily/precision1-for-astigmatism/",
     // 処方箋不要ショップのセクションがある分、ページが長くなりすぎないよう
     // 楽天/Yahoo!ランキングは各ベスト3に絞る
     rankingTopN: 3,
@@ -3689,6 +3731,8 @@ export const products = [
     brand: "ボシュロム", // トップページのブランド別グルーピングに使用
     brandKey: "bausch",
     shortName: "バイオトゥルーワンデートーリック 乱視用", // トップページの商品カード・フッターで使う短い正式名称
+    // 公式ページでは規格(度数・軸)がテキストで確認できなかったため、公式ページへの案内だけ出す
+    officialProductUrl: "https://www.bausch.co.jp/our-products/contact-lenses/lenses-for-astigmatism/biotrue-one-day-toric/",
 
     // トップページのスペック比較表に使用(メーカー公式・販売店情報を確認のうえ設定)
     specs: {

@@ -56,7 +56,7 @@ import {
   renderRxFreeSection,
   renderOtherShopsSection,
 } from "./lib/common.mjs";
-import { renderConclusionSection, renderFaqSection, renderTrustSection, renderExperienceSection } from "./lib/page-extras.mjs";
+import { renderConclusionSection, renderFaqSection, renderTrustSection, renderExperienceSection, renderLensSpecSection } from "./lib/page-extras.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
@@ -624,6 +624,7 @@ async function buildOneProduct(product, template) {
       today: todayJstDateString(),
     }),
     EXPERIENCE_SECTION: renderExperienceSection(product.experience),
+    LENS_SPEC_SECTION: renderLensSpecSection(product),
     ARTICLE_LINK_SECTION: (() => {
       const a = articleForSpecType(product.specs && product.specs.type);
       return a

@@ -213,3 +213,49 @@ ${rows}
 ${related}    <p class="experience-note">※ つけ心地や見え方には個人差があります。ご自身に合うかどうかは、眼科で相談してください。</p>
   </section>`;
 }
+
+/** 度数・規格の中身(表または一覧)。商品ページと比較記事の両方で使う */
+export function renderLensSpecBody(spec) {
+  if (!spec) return "";
+  const basics = `<p class="spec-basics">ベースカーブ(BC):<strong>${escapeHtml(spec.bc)}</strong> ・ 直径(DIA):<strong>${escapeHtml(spec.dia)}</strong></p>`;
+  let body = "";
+  if (spec.rows) {
+    body = `<div class="table-scroll"><table class="article-table spec-table">
+      <thead><tr><th>球面度数</th><th>円柱度数(CYL)</th><th>円柱軸(AX)</th></tr></thead>
+      <tbody>
+${spec.rows
+  .map((r) => `        <tr><td>${escapeHtml(r.sph)}</td><td>${escapeHtml(r.cyl)}</td><td>${escapeHtml(r.axis)}</td></tr>`)
+  .join("\n")}
+      </tbody>
+    </table></div>`;
+  } else if (spec.list) {
+    body = `<dl class="spec-list">
+${spec.list.map((x) => `      <dt>${escapeHtml(x.label)}</dt><dd>${escapeHtml(x.value)}</dd>`).join("\n")}
+    </dl>`;
+  }
+  const notes = (spec.notes || []).map((n) => `<p class="spec-note">${escapeHtml(n)}</p>`).join("");
+  const source = `<p class="spec-source">出典:<a href="${escapeHtml(spec.source.url)}" target="_blank" rel="noopener">${escapeHtml(spec.source.name)}</a>(${escapeHtml(spec.checkedOn)}確認)。製作範囲は変わることがあるため、最新の情報は出典でご確認ください。</p>`;
+  return `${basics}\n${body}\n${notes}\n${source}`;
+}
+
+/**
+ * 5. 度数・規格(商品ページ)
+ * lensSpec があれば規格を表示し、なければ officialProductUrl への案内だけ出す。
+ */
+export function renderLensSpecSection(product) {
+  const name = escapeHtml(product.shortName || product.siteName);
+  if (product.lensSpec) {
+    return `  <section class="lens-spec" aria-label="度数・規格">
+    <h2 class="section-heading">${name}の度数・乱視軸の範囲</h2>
+    <p class="article-note">ご自身の度数(処方箋やいま使っているレンズの箱に書かれている値)が、この商品にあるかを確認できます。</p>
+    ${renderLensSpecBody(product.lensSpec)}
+  </section>`;
+  }
+  if (product.officialProductUrl) {
+    return `  <section class="lens-spec" aria-label="度数・規格">
+    <h2 class="section-heading">${name}の度数・乱視軸の範囲</h2>
+    <p class="article-note">作られている度数や乱視軸の範囲は、<a href="${escapeHtml(product.officialProductUrl)}" target="_blank" rel="noopener">メーカー公式の製品ページ</a>(添付文書)でご確認ください。</p>
+  </section>`;
+  }
+  return "";
+}
