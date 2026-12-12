@@ -1221,3 +1221,20 @@ footer.sitemap .op-link { font-size: 12px; color: var(--teal); font-weight: 700;
 .article-table td:first-child.num,
 .article-table th:first-child { width: 3em; }
 .article-table td a { display: inline-block; min-width: 9em; }
+
+/* ---- 運営者の使用体験 ---- */
+.experience {
+  margin: 40px 0 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.experience .section-heading { margin-top: 0; }
+.experience-item { padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.experience-item:last-of-type { border-bottom: none; }
+.experience-label { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--teal); }
+.experience-text { margin: 0; font-size: 14px; line-height: 1.9; color: var(--ink); }
+.experience-related { margin: 12px 0 0; font-size: 14px; font-weight: 700; }
+.experience-related a { color: var(--teal); }
+.experience-note { margin: 12px 0 0; font-size: 12px; color: var(--ink-soft); }
