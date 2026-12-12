@@ -1497,3 +1497,6 @@ body.site { background: #fff; margin: 0; color: var(--ink); font-family: "Noto S
 @media (max-width: 760px) { .pc-only { display: none; } }
 .a-band .site-inner { grid-template-columns: 1fr !important; } .a-band h1 { font-size: 26px; }
 .site .article-table td:has(> a:first-child) { min-width: 210px; }
+/* タイプ別の行:見出しは1つの文字の大きさ・色にそろえる */
+.site .t-type { color: var(--ink); }
+.t-type-body strong .pc-only { font-size: inherit; color: inherit; }
