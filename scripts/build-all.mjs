@@ -54,6 +54,7 @@ import {
   renderRxFreeSection,
   renderOtherShopsSection,
 } from "./lib/common.mjs";
+import { renderConclusionSection, renderFaqSection, renderTrustSection } from "./lib/page-extras.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
@@ -512,6 +513,7 @@ async function buildOneProduct(product, template) {
   // 1箱換算した価格を docs-xxx/price-history.json に記録していく
   // （直近30日分を保持）。
   let priceHistorySectionHtml = "";
+  let historyForExtras = []; // 結論の一文・FAQでも使うため、外側に保持しておく
   if (overallBest && overallBestUnit) {
     const lensesPerBox = product.lensesPerBox || 30;
     const perBoxPrice = Math.round(overallBest.rawUnitPrice * lensesPerBox);
@@ -539,6 +541,7 @@ async function buildOneProduct(product, template) {
     });
 
     await writeFile(historyPath, JSON.stringify(history, null, 2), "utf-8");
+    historyForExtras = history;
 
     priceHistorySectionHtml = renderPriceHistorySection({
       history,
@@ -603,6 +606,25 @@ async function buildOneProduct(product, template) {
     PRODUCT_INTRO: product.productIntroHtml,
     UNITS_HTML: unitsHtml,
     PRICE_HISTORY_SECTION: priceHistorySectionHtml,
+    CONCLUSION_SECTION: renderConclusionSection({
+      productName: product.shortName || product.siteName.replace(/\s*最安値.*$/, ""),
+      overallBest,
+      unitLabel: overallBestUnit ? overallBestUnit.label : "",
+      history: historyForExtras,
+      today: todayJstDateString(),
+      rxFreeBest: rxFreeBestForHistory,
+    }),
+    FAQ_SECTION: renderFaqSection({
+      productName: product.shortName || product.siteName.replace(/\s*最安値.*$/, ""),
+      unitResults,
+      otherShopsRankedByUnitKey,
+      history: historyForExtras,
+      today: todayJstDateString(),
+    }),
+    TRUST_SECTION: renderTrustSection({
+      brandKey: product.brandKey,
+      hasEyeCareNotice: /高度管理医療機器/.test(`${product.productIntroHtml || ""}${product.productInfoHtml || ""}`),
+    }),
     PRODUCT_INFO_HEADING: escapeHtml(product.productInfoHeading),
     PRODUCT_INFO_HTML: product.productInfoHtml,
     PRODUCT_INFO_IMAGE: escapeHtml(rakutenImage),
