@@ -49,15 +49,12 @@ export function renderConclusionSection({ productName, overallBest, unitLabel, h
     `合計${yen(overallBest.price)}円で、<strong>1枚あたり${yen(overallBest.unitPrice)}円</strong>` +
     `(1箱${lensesPerBox}枚あたり${yen(perBoxToday)}円)になります。`;
 
+  // 過去の平均より安い日だけ、その差を書く(高い日・ほぼ同じ日は書かない)
   const past = pastAverage(history, today);
   if (past) {
     const diff = Math.round(past.avg - perBoxToday);
-    if (Math.abs(diff) < 10) {
-      sentence += `過去${past.days}日間の平均(1箱あたり${yen(past.avg)}円)とほぼ同じ水準です。`;
-    } else if (diff > 0) {
+    if (diff >= 10) {
       sentence += `過去${past.days}日間の平均(1箱あたり${yen(past.avg)}円)より<strong>${yen(diff)}円安く</strong>なっています。`;
-    } else {
-      sentence += `過去${past.days}日間の平均(1箱あたり${yen(past.avg)}円)より${yen(-diff)}円高くなっています。`;
     }
   }
 
