@@ -19,6 +19,7 @@ import { fileURLToPath } from "node:url";
 
 import { products } from "./products.config.mjs";
 import { escapeHtml } from "./lib/common.mjs";
+import { articles } from "./articles.config.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
@@ -474,6 +475,17 @@ export async function generateTopPage() {
     .replace("{{TODAY_TEXT}}", formatTodayText(new Date()))
     .replace("{{BRAND_SECTIONS_HTML}}", renderBrandSections(productsWithData))
     .replace("{{SPEC_COMPARE_TABLE}}", renderSpecCompareTable(productsWithData))
+    .replace(
+      "{{ARTICLE_LINKS_HTML}}",
+      articles
+        .map(
+          (a) => `      <div class="column-item">
+        <h3><a href="/hikaku/${a.slug}/">${escapeHtml(a.navLabel)}の最安値比較 →</a></h3>
+        <p>${escapeHtml(a.metaDescription)}</p>
+      </div>`
+        )
+        .join("\n")
+    )
     .replace("{{COLUMN_HTML}}", renderColumnHtml())
     .replace("{{FOOTER_LINKS_HTML}}", renderFooterLinks(productsWithData))
     .replace("{{JSON_LD}}", buildJsonLd(productsWithData));

@@ -42,7 +42,9 @@ export async function generateRootFiles() {
     <loc>${SITE_BASE_URL}/${p.slug}/sitemap.xml</loc>
   </sitemap>`
     )
-    .join("\n");
+    .join("\n") +
+    // タイプ別の比較記事(/hikaku/〜/)のサイトマップ(generate-articles.mjs が作る)
+    `\n  <sitemap>\n    <loc>${SITE_BASE_URL}/hikaku/sitemap.xml</loc>\n  </sitemap>`;
 
   const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
