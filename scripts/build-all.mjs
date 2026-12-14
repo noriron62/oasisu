@@ -28,6 +28,7 @@ import { generateRootFiles } from "./generate-root-files.mjs";
 import { generateTopPage } from "./generate-top-page.mjs";
 import { generateArticles } from "./generate-articles.mjs";
 import { generateAboutPage } from "./generate-about-page.mjs";
+import { generateGuidePage } from "./generate-guide-page.mjs";
 import { articleForSpecType } from "./articles.config.mjs";
 import { renderProductPage } from "./lib/product-page.mjs";
 import { scrapeShopPrice } from "./lib/scrape-rx-free.mjs";
@@ -680,6 +681,9 @@ async function main() {
 
   // 運営者情報ページ(/about/)も、共通のヘッダー・フッターで作り直す
   await generateAboutPage();
+
+  // 選び方の目安ページ(/erabikata/)。候補の商品と値段を毎回選び直す
+  await generateGuidePage();
 }
 
 main().catch((err) => {
