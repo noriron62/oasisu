@@ -60,4 +60,7 @@
   <sitemap>
     <loc>https://newmediagallery.org/hikaku/sitemap.xml</loc>
   </sitemap>
+  <sitemap>
+    <loc>https://newmediagallery.org/erabikata/sitemap.xml</loc>
+  </sitemap>
 </sitemapindex>
