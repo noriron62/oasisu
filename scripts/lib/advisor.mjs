@@ -100,12 +100,39 @@ export function renderAdvisor(products, root) {
         say("レンズを変えると、つけ心地や見え方が変わることがあります。変えるときは眼科で度数やベースカーブを確かめてください。");
         endButtons();
       }],
-      ["乾きや疲れが気になる", function () {
-        say("同じタイプの似た商品との違い(含水率・酸素透過率など)を、商品ページの「似た商品との違い」にまとめています。" + card(Object.assign({}, p, { url: p.url + "#s-compare", per: null }), "素材・含水率・酸素透過率・UVカットを比べられます"));
-        say(NOTE); endButtons();
-      }],
+      ["乾きが気になる", function () { better(p, "dry"); }],
+      ["目の疲れ・充血が気になる", function () { better(p, "tired"); }],
       ["これで大丈夫", function () { say("ありがとうございました。上のボタンから最安値のショップを見られます。"); endButtons(); }],
     ]);
+  }
+  // 今のレンズより「乾きにくさ」「酸素の通しやすさ」で上の、同じタイプの商品を出す
+  function better(cur, kind) {
+    var list = P.filter(function (x) { return x.type === cur.type && x.id !== cur.id; });
+    var out;
+    if (kind === "tired") {
+      out = list.filter(function (x) { return (x.dk || 0) > (cur.dk || 0); }).sort(function (a, b) { return b.dk - a.dk; }).slice(0, 3);
+    } else {
+      out = list.filter(function (x) { return (x.sh && !cur.sh) || (x.sh === cur.sh && (x.water || 99) < (cur.water || 99)); })
+        .sort(function (a, b) { return (b.sh - a.sh) || (a.water - b.water); }).slice(0, 3);
+    }
+    if (!out.length) {
+      say(kind === "tired"
+        ? esc(cur.name) + "は、当サイトの" + esc(cur.type) + "の中で酸素透過率がいちばん高いレンズです。疲れや充血が続くときは、つける時間を短くしたり、眼科で相談したりしてみてください。"
+        : esc(cur.name) + "より乾きにくい傾向のレンズは、当サイトの" + esc(cur.type) + "にはありません。乾きが続くときは、目薬やつける時間の調整もあわせて、眼科で相談してみてください。");
+      endButtons(); return;
+    }
+    var lead = kind === "tired"
+      ? esc(cur.name) + "(酸素透過率" + cur.dk + ")より、酸素を通しやすい" + esc(cur.type) + "です。"
+      : esc(cur.name) + "(" + (cur.sh ? "シリコーンハイドロゲル・" : "") + "含水率" + cur.water + "%)より、乾きにくい傾向の" + esc(cur.type) + "です。";
+    say(lead + out.map(function (x) {
+      var w = kind === "tired" ? "酸素透過率" + x.dk + "(今のレンズは" + cur.dk + ")" : (x.sh ? "シリコーンハイドロゲル素材・" : "") + "含水率" + x.water + "%(今のレンズは" + cur.water + "%)";
+      if (x.per !== null && cur.per !== null) w += "・1枚あたり" + (x.per > cur.per ? (x.per - cur.per) + "円高い" : x.per < cur.per ? (cur.per - x.per) + "円安い" : "同じ");
+      return card(x, w);
+    }).join("") + '<p class="adv-note">' + esc(cur.name) + 'との違いは、<a href="' + cur.url + '#s-compare">いまのレンズのページの「似た商品との違い」</a>でも表で比べられます。</p>');
+    say(kind === "dry"
+      ? "乾きやすさは、レンズ表面の加工や目へのなじみ方でも変わるので、数字だけでは決まりません。変えるときは眼科でお試しのレンズをつけて確かめてください。"
+      : "レンズを変えるときは、眼科で度数やベースカーブを確かめてから選んでください。");
+    endButtons();
   }
   // ---- 初めての人:3つの質問 ----
   function askHours() {
