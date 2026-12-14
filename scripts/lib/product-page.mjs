@@ -34,6 +34,7 @@ import {
   TYPE_COLORS,
 } from "./layout.mjs";
 import { articleForSpecType } from "../articles.config.mjs";
+import { renderCompareSection } from "./compare-section.mjs";
 
 const yen = (n) => Math.round(n).toLocaleString("ja-JP");
 
@@ -141,6 +142,7 @@ export function renderProductPage(ctx) {
     ["s-units", "箱数別の最安値"],
     ["s-history", "価格推移"],
     ["s-about", "商品について"],
+    ...(product.compare ? [["s-compare", "似た商品との違い"]] : []),
     ...(hasExperience ? [["s-exp", "運営者の体験"]] : []),
     ...(product.lensSpec || product.officialProductUrl ? [["s-spec", "度数の範囲"]] : []),
     ["s-faq", "よくある質問"],
@@ -203,6 +205,7 @@ export function renderProductPage(ctx) {
     PRODUCT_INFO_HTML: product.productInfoHtml || "",
     IMG_ALT: escapeHtml(name),
     BAND_IMG: escapeHtml(product.productInfoImageOverride || "images/product-1.jpg"),
+    COMPARE_SECTION: renderCompareSection({ product, products, root, overallBest }),
     EXPERIENCE_SECTION: renderExperienceSection(product.experience),
     LENS_SPEC_SECTION: renderLensSpecSection(product),
     FAQ_ITEMS: renderFaqSection({
