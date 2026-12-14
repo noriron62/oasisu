@@ -57,6 +57,7 @@ export function renderSiteHeader() {
   <nav class="site-nav" aria-label="メニュー">
     <a href="/#type">タイプ別比較</a>
     <a href="/#list">商品一覧</a>
+    <a href="/erabikata/">選び方</a>
     <a href="/#spec">スペック比較</a>
     <a href="/#guide">コラム</a>
     <a href="/about/">運営者情報</a>
@@ -75,7 +76,7 @@ export function renderSiteFooter(products) {
   }).join("\n");
   return `<footer class="site-footer"><div class="site-inner site-foot-grid">
 ${cols}
-<div class="site-foot-col"><p class="site-foot-h">このサイトについて</p><a href="/about/">運営者情報</a><a href="/#spec">スペック比較表</a><a href="/#guide">コンタクトレンズ選びのコラム</a><a href="/hikaku/kinshi-oneday/">近視用ワンデーの比較</a><a href="/hikaku/ranshi-oneday/">乱視用ワンデーの比較</a><a href="/hikaku/enkin-oneday/">遠近両用ワンデーの比較</a></div>
+<div class="site-foot-col"><p class="site-foot-h">このサイトについて</p><a href="/about/">運営者情報</a><a href="/erabikata/">コンタクトレンズの選び方の目安</a><a href="/#spec">スペック比較表</a><a href="/#guide">コンタクトレンズ選びのコラム</a><a href="/hikaku/kinshi-oneday/">近視用ワンデーの比較</a><a href="/hikaku/ranshi-oneday/">乱視用ワンデーの比較</a><a href="/hikaku/enkin-oneday/">遠近両用ワンデーの比較</a></div>
 </div>
 <p class="site-foot-note">【広告】本サイトは広告を含みます。価格は楽天市場・Yahoo!ショッピングを毎日調べた時点のもので、実際の購入時の価格・送料・在庫とは異なる場合があります。<br>© 2026 コンタクトレンズ最安値通販価格情報</p>
 </footer>`;
