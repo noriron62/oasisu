@@ -57,6 +57,7 @@ export function renderSiteHeader() {
   <nav class="site-nav" aria-label="メニュー">
     <a href="/#type">タイプ別比較</a>
     <a href="/#list">商品一覧</a>
+    <a href="/erabikata/">選び方</a>
     <a href="/#spec">スペック比較</a>
     <a href="/#guide">コラム</a>
     <a href="/about/">運営者情報</a>

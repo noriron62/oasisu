@@ -549,6 +549,12 @@ function renderSidebar(rows) {
 <p class="side-h">タイプ別に比べる</p>
 ${typeLinks}
 </nav>
+<div class="side-box">
+<p class="side-h">選び方の目安</p>
+<a class="side-link" href="/erabikata/#s-numbers">4つの数字の見方<span>›</span></a>
+<a class="side-link" href="/erabikata/#s-cases">使い方別の選び方<span>›</span></a>
+<a class="side-more" href="/erabikata/">選び方の目安を読む →</a>
+</div>
 <nav class="side-box" aria-label="メーカー別">
 <p class="side-h">メーカー別</p>
 ${brandLinks}
