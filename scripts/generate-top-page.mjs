@@ -33,6 +33,7 @@ import {
   renderSiteFooter,
   renderHeadAssets,
 } from "./lib/layout.mjs";
+import { renderAdvisor } from "./lib/advisor.mjs";
 import { articles } from "./articles.config.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -633,6 +634,7 @@ export async function generateTopPage() {
     UPDATES_HTML: renderUpdates(),
     SIDEBAR: renderSidebar(rows),
     SITE_FOOTER: renderSiteFooter(products),
+    ADVISOR: renderAdvisor(products, ROOT),
   };
   const html = template.replace(/{{([A-Z_]+)}}/g, (m, k) => (k in values ? values[k] : m));
 

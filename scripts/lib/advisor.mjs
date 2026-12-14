@@ -194,7 +194,9 @@ export function renderAdvisor(products, root) {
     endButtons();
   }
 
-  document.getElementById("adv-open").onclick = function () { panel.hidden = false; if (!log.children.length) start(); };
+  function open(e) { if (e) e.preventDefault(); panel.hidden = false; if (!log.children.length) start(); }
+  document.getElementById("adv-open").onclick = open;
+  document.querySelectorAll("[data-adv-open]").forEach(function (el) { el.addEventListener("click", open); });
   document.getElementById("adv-close").onclick = function () { panel.hidden = true; };
 })();
 </script>`;

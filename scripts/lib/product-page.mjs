@@ -35,6 +35,7 @@ import {
 } from "./layout.mjs";
 import { articleForSpecType } from "../articles.config.mjs";
 import { renderCompareSection } from "./compare-section.mjs";
+import { renderAdvisor } from "./advisor.mjs";
 
 const yen = (n) => Math.round(n).toLocaleString("ja-JP");
 
@@ -173,6 +174,7 @@ export function renderProductPage(ctx) {
     TOP_STRIP: renderTopStrip(formatUpdatedText(updatedAt).replace("最終更新: ", "") + " 更新"),
     SITE_HEADER: renderSiteHeader(),
     SITE_FOOTER: renderSiteFooter(products),
+    ADVISOR: renderAdvisor(products, root),
     BREADCRUMB: (() => {
       const a = articleForSpecType(product.specs && product.specs.type);
       return `<a href="/">トップ</a><span class="sep">›</span>${a ? `<a href="/hikaku/${a.slug}/">${escapeHtml(a.navLabel)}</a><span class="sep">›</span>` : ""}<span>${escapeHtml(name)}</span>`;

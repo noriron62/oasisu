@@ -21,6 +21,7 @@ import {
   TYPE_ORDER,
   TYPE_COLORS,
 } from "./lib/layout.mjs";
+import { renderAdvisor } from "./lib/advisor.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const ROOT = path.resolve(path.dirname(__filename), "..");
@@ -173,7 +174,7 @@ ${renderSiteHeader()}
 
   <section class="sec guide-text" id="s-answer">
     <h2 class="sec-h">先に結論</h2>
-    <div class="best-box"><p>全員に当てはまる「いちばん良いレンズ」はありません。合うレンズは、<strong>1日につける時間</strong>、<strong>乾きやすさなど目の状態</strong>、<strong>過ごす場所</strong>で変わります。数字で候補を2〜3個にしぼり、眼科でお試しのレンズをつけて、いちばん楽だったものを選ぶのが、いちばん確実な選び方です。</p></div>
+    <div class="best-box"><p>全員に当てはまる「いちばん良いレンズ」はありません。合うレンズは、<strong>1日につける時間</strong>、<strong>乾きやすさなど目の状態</strong>、<strong>過ごす場所</strong>で変わります。数字で候補を2〜3個にしぼり、眼科でお試しのレンズをつけて、いちばん楽だったものを選ぶのが、いちばん確実な選び方です。</p><a class="btn-orange" href="#" data-adv-open>質問に答えて候補を探す →</a></div>
   </section>
 
   <section class="sec guide-text" id="s-numbers">
@@ -217,6 +218,8 @@ ${renderSidebar()}
 </div>
 
 ${renderSiteFooter(products)}
+
+${renderAdvisor(products, ROOT)}
 
 </body>
 </html>

@@ -19,6 +19,7 @@ import {
   TYPE_COLORS,
   typeLabelOf,
 } from "./lib/layout.mjs";
+import { renderAdvisor } from "./lib/advisor.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const ROOT = path.resolve(path.dirname(__filename), "..");
@@ -134,6 +135,8 @@ ${renderSidebar()}
 </div>
 
 ${renderSiteFooter(products)}
+
+${renderAdvisor(products, ROOT)}
 
 </body>
 </html>
