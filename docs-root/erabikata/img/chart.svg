@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" font-family="Noto Sans JP, Hiragino Sans, Noto Sans CJK JP, Meiryo, sans-serif" role="img" aria-label="使い方別にどの数字を重視するかの早見図">
+<rect width="760" height="430" rx="14" fill="#F2F8FD"/>
+<text x="380" y="38" text-anchor="middle" font-size="21" font-weight="700" fill="#15324A">あなたの使い方なら、どの数字を見る？</text>
+<g font-size="15">
+<g transform="translate(40,66)"><rect width="290" height="76" rx="10" fill="#fff" stroke="#D6E6F5"/><text x="18" y="33" font-weight="700" fill="#15324A">1日10時間以上つける</text><text x="18" y="58" font-size="13" fill="#4A6378">夕方に目が疲れる・充血する</text></g>
+<g transform="translate(40,154)"><rect width="290" height="76" rx="10" fill="#fff" stroke="#D6E6F5"/><text x="18" y="33" font-weight="700" fill="#15324A">エアコンの部屋で乾きやすい</text><text x="18" y="58" font-size="13" fill="#4A6378">ドライアイ気味</text></g>
+<g transform="translate(40,242)"><rect width="290" height="76" rx="10" fill="#fff" stroke="#D6E6F5"/><text x="18" y="33" font-weight="700" fill="#15324A">つける時間が短い</text><text x="18" y="58" font-size="13" fill="#4A6378">週に数日・1日数時間だけ</text></g>
+<g transform="translate(40,330)"><rect width="290" height="76" rx="10" fill="#fff" stroke="#D6E6F5"/><text x="18" y="33" font-weight="700" fill="#15324A">外にいる時間が長い</text><text x="18" y="58" font-size="13" fill="#4A6378">紫外線が気になる</text></g>
+<g fill="#1F6FBF"><path d="M345,96 l30,8 l-30,8 z"/><path d="M345,184 l30,8 l-30,8 z"/><path d="M345,272 l30,8 l-30,8 z"/><path d="M345,360 l30,8 l-30,8 z"/></g>
+<g transform="translate(390,66)"><rect width="330" height="76" rx="10" fill="#1A63AD"/><text x="18" y="33" font-weight="700" fill="#fff">酸素透過率を重視</text><text x="18" y="58" font-size="13" fill="#fff" opacity=".9">シリコーンハイドロゲル素材が中心</text></g>
+<g transform="translate(390,154)"><rect width="330" height="76" rx="10" fill="#0C7C72"/><text x="18" y="33" font-weight="700" fill="#fff">含水率が低め・素材を重視</text><text x="18" y="58" font-size="13" fill="#fff" opacity=".9">低含水やシリコーンハイドロゲルを試す</text></g>
+<g transform="translate(390,242)"><rect width="330" height="76" rx="10" fill="#C2410C"/><text x="18" y="33" font-weight="700" fill="#fff">つけ心地と1枚あたりの値段</text><text x="18" y="58" font-size="13" fill="#fff" opacity=".9">酸素透過率の差の影響は小さめ</text></g>
+<g transform="translate(390,330)"><rect width="330" height="76" rx="10" fill="#7048B8"/><text x="18" y="33" font-weight="700" fill="#fff">UVカット付きを選ぶ</text><text x="18" y="58" font-size="13" fill="#fff" opacity=".9">紫外線対策の中心はサングラス・帽子</text></g>
+</g>
+</svg>

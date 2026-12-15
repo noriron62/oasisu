@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="Noto Sans JP, Hiragino Sans, Noto Sans CJK JP, Meiryo, sans-serif" role="img" aria-label="コンタクトレンズの処方箋や箱に書かれている記号の意味">
+<rect width="760" height="420" rx="14" fill="#F2F8FD"/>
+<text x="380" y="38" text-anchor="middle" font-size="21" font-weight="700" fill="#15324A">処方箋・レンズの箱の記号の読み方(例)</text>
+<rect x="40" y="64" width="330" height="330" rx="10" fill="#fff" stroke="#B9D3EC" stroke-width="2"/>
+<text x="60" y="96" font-size="15" font-weight="700" fill="#15324A">コンタクトレンズ指示書</text>
+<line x1="60" y1="108" x2="350" y2="108" stroke="#D6E6F5"/>
+<g font-size="15" fill="#15324A">
+<text x="70" y="146" font-weight="700">BC</text><text x="200" y="146">8.6</text>
+<text x="70" y="186" font-weight="700">PWR (SPH)</text><text x="200" y="186">-3.25</text>
+<text x="70" y="226" font-weight="700">DIA</text><text x="200" y="226">14.2</text>
+<text x="70" y="266" font-weight="700" fill="#0C7C72">CYL</text><text x="200" y="266" fill="#0C7C72">-0.75</text>
+<text x="70" y="306" font-weight="700" fill="#0C7C72">AX</text><text x="200" y="306" fill="#0C7C72">180</text>
+<text x="70" y="346" font-weight="700" fill="#7048B8">ADD</text><text x="200" y="346" fill="#7048B8">+1.50</text>
+</g>
+<g font-size="14" fill="#15324A">
+<rect x="400" y="124" width="320" height="36" rx="6" fill="#fff" stroke="#D6E6F5"/><text x="414" y="147"><tspan font-weight="700">BC</tspan>:ベースカーブ(レンズのカーブ)</text>
+<rect x="400" y="164" width="320" height="36" rx="6" fill="#fff" stroke="#D6E6F5"/><text x="414" y="187"><tspan font-weight="700">PWR・SPH</tspan>:度数(マイナスは近視)</text>
+<rect x="400" y="204" width="320" height="36" rx="6" fill="#fff" stroke="#D6E6F5"/><text x="414" y="227"><tspan font-weight="700">DIA</tspan>:レンズの直径(mm)</text>
+<rect x="400" y="244" width="320" height="76" rx="6" fill="#E3F2EF" stroke="#0C7C72"/><text x="414" y="267"><tspan font-weight="700" fill="#0C7C72">CYL・AX</tspan>:乱視の度数と角度</text><text x="414" y="295" font-size="13" fill="#0C7C72">→ 書いてあれば「乱視用」</text>
+<rect x="400" y="324" width="320" height="70" rx="6" fill="#EEE8F8" stroke="#7048B8"/><text x="414" y="347"><tspan font-weight="700" fill="#7048B8">ADD</tspan>:手元を見るための加入度数</text><text x="414" y="375" font-size="13" fill="#7048B8">→ 書いてあれば「遠近両用」</text>
+</g>
+<text x="414" y="108" font-size="13" fill="#4A6378">CYL・ADDがなければ、近視用(または遠視用)です</text>
+</svg>
