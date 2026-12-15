@@ -485,7 +485,11 @@ async function buildOneProduct(product, template) {
       });
     }
 
-    rxFreeSectionHtml = sectionHtml + (rxFreePriceHistoryHtml ? `\n\n${rxFreePriceHistoryHtml}` : "");
+    rxFreeSectionHtml =
+      sectionHtml +
+      (rxFreePriceHistoryHtml
+        ? `\n\n<details class="more"><summary>処方箋不要ショップの価格推移を見る</summary><div class="more-body">\n${rxFreePriceHistoryHtml}\n</div></details>`
+        : "");
 
   }
 

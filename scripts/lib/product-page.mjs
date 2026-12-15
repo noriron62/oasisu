@@ -141,6 +141,7 @@ export function renderProductPage(ctx) {
   const toc = [
     ["s-best", "本日の最安値"],
     ["s-units", "箱数別の最安値"],
+    ...(rxFreeSectionHtml ? [["s-rx", "処方箋なしで買えるショップ"]] : []),
     ["s-history", "価格推移"],
     ["s-about", "商品について"],
     ...(product.compare ? [["s-compare", "似た商品との違い"]] : []),
@@ -194,7 +195,9 @@ export function renderProductPage(ctx) {
       rxFreeBest: rxFreeBestForHistory,
     }),
     UPDATED_TEXT: escapeHtml(formatUpdatedText(updatedAt)),
-    RX_FREE_SECTION: rxFreeSectionHtml || "",
+    RX_FREE_SECTION: rxFreeSectionHtml
+      ? `  <section class="sec rx-free" id="s-rx">\n    <h2 class="sec-h">処方箋なしで買えるショップ</h2>\n${rxFreeSectionHtml}\n  </section>`
+      : "",
     UNIT_SUMMARY: renderUnitSummary({
       unitResults,
       otherShopsRankedByUnitKey,
