@@ -769,18 +769,11 @@ export function renderRxFreeSection({ productName, quantities, shopResults }) {
   }
 
   const heroHtml = best
-    ? `  <section class="hero" style="margin-bottom:20px;">
-    <p class="hero-label">本日の処方箋不要 総合最安値（1枚あたり）</p>
-    <p class="hero-price"><span class="yen">¥</span><span>${yen(best.total)}</span></p>
-    <p class="hero-unit">1箱(30枚)あたり ¥${yen(Math.round(best.total / best.qty))} ・ 1枚あたり ¥${Math.round(best.unitPrice)}</p>
-    <div class="hero-meta">
-      <span class="hero-name">${escapeHtml(productName)} ${best.qty}箱セット(${best.qty * 30}枚・送料込み)</span>
-      <span class="badge">${escapeHtml(best.shopName)}</span>
-    </div>
-    <a class="hero-cta" href="${escapeHtml(best.affiliateUrl)}" target="_blank" rel="noopener sponsored">
-      このショップで見る →
-    </a>
-  </section>`
+    ? `  <div class="best-box rx-best">
+    <p class="rx-best-h">処方箋なしで買える、本日のいちばん安い買い方</p>
+    <p>処方箋不要のショップでは、<strong>${escapeHtml(best.shopName)}の${best.qty}箱セット(${best.qty * 30}枚・送料込み)</strong>がいちばん安く、合計${yen(best.total)}円、<strong>1枚あたり${Math.round(best.unitPrice)}円</strong>(1箱30枚あたり${yen(Math.round(best.total / best.qty))}円)です。</p>
+    <a class="btn-orange" href="${escapeHtml(best.affiliateUrl)}" target="_blank" rel="noopener sponsored">${escapeHtml(best.shopName)}で見る →</a>
+  </div>`
     : "";
 
   // 数量ごとに、どのショップが最安かを求める(「最安」バッジ用)
@@ -833,8 +826,7 @@ ${cellsHtml}
 
   return `${heroHtml}
 
-  <section class="value-explainer" aria-label="処方箋不要ショップの箱数別価格">
-    <span class="rx-free-badge">処方箋不要で購入できるショップ</span>
+  <div class="rx-shops" aria-label="処方箋不要ショップの箱数別価格">
     <p>
       下記2ショップは、商品ページ上で明確に「処方箋不要」と案内している専門ショップです。
       <strong>確実に処方箋なしで購入したい方</strong>には、こちらがおすすめです。
@@ -847,7 +839,7 @@ ${shopCardsHtml}
       ※ 上記は標準サイズ(30枚入り)1箱あたりの価格です。送料が別途かかる場合、商品ページに記載の送料を含めた金額を掲載しています。
       表示価格は取得時点のものであり、実際のご購入時点の価格とは異なる場合があります。
     </p>
-  </section>`;
+  </div>`;
 }
 
 /** 構造化データ（JSON-LD, schema.org Product）を生成する */
