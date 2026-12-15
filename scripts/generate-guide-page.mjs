@@ -4,7 +4,7 @@
 // 仕様(products.config.mjs)と毎日の価格(data.json)からビルドのたびに選び直す。
 // ------------------------------------------------------------------
 
-import { writeFile, mkdir } from "node:fs/promises";
+import { writeFile, mkdir, copyFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -181,8 +181,10 @@ ${renderSiteHeader()}
     <h2 class="sec-h">4つの数字の見方</h2>
     <h3>酸素透過率(Dk/t):高いほど黒目に酸素が届きやすい</h3>
     <p>黒目の表面(角膜)には血管がなく、必要な酸素の多くを涙を通して空気から取り込んでいます。レンズをつけている間は、レンズを通り抜けた酸素しか届かないため、酸素透過率はレンズ選びの大事な目安です。4つの中で、数字の上では「高いほど良い」と言える唯一の項目です。当サイトの商品では、17.6〜156まで大きな差があります。</p>
+    <figure class="g-fig"><a href="img/oxygen.svg" target="_blank" rel="noopener"><img src="img/oxygen.svg" width="760" height="400" alt="酸素透過率が低いレンズと高いレンズで、角膜に届く酸素の量が違うことを示した図" loading="lazy" /></a><figcaption>酸素透過率が高いレンズほど、角膜まで酸素が届きやすい<span class="g-zoom">(図を押すと大きく表示します)</span></figcaption></figure>
     <h3>含水率:高ければ良いわけではない</h3>
     <p>含水率は、レンズに含まれる水分の割合です。高いレンズはやわらかく、つけた直後のうるおい感は出やすい一方で、エアコンの効いた部屋などでは水分が蒸発しやすいとされています。レンズの水分が減ると、目の表面の涙を吸い上げることもあります。含水率が50%より低い「低含水」のレンズは、もともとの水分が少ないぶん蒸発する量も少なく、乾きにくい傾向があります。</p>
+    <figure class="g-fig"><a href="img/water.svg" target="_blank" rel="noopener"><img src="img/water.svg" width="760" height="400" alt="含水率が高いレンズは水分が蒸発しやすく、低いレンズは蒸発が少ないことを示した図" loading="lazy" /></a><figcaption>乾燥した部屋では、含水率の高いレンズほど水分が蒸発しやすい<span class="g-zoom">(図を押すと大きく表示します)</span></figcaption></figure>
     <h3>素材:シリコーンハイドロゲルかどうか</h3>
     <p>従来の素材は、水分を通して酸素を運ぶため、含水率が低いと酸素を通しにくくなります。シリコーンハイドロゲルは、素材そのものが酸素を通すので、含水率が低くても酸素をよく通せるのが特徴です。最近の高価格帯のワンデーの多くがこの素材です。ただ、レンズがやや硬めに感じる人もいて、つけ心地の好みは分かれます。</p>
     <h3>UVカット:あれば得、くらいの位置づけ</h3>
@@ -192,6 +194,7 @@ ${renderSiteHeader()}
   <section class="sec guide-text" id="s-cases">
     <h2 class="sec-h">使い方別の選び方</h2>
     <p class="sec-lead">候補の商品と1枚あたりの値段は、毎日の価格の更新にあわせて自動で入れかわります。</p>
+    <figure class="g-fig"><a href="img/chart.svg" target="_blank" rel="noopener"><img src="img/chart.svg" width="760" height="430" alt="1日10時間以上つける人は酸素透過率、乾きやすい人は含水率と素材、時間が短い人は値段、外にいる時間が長い人はUVカットを見る、という早見図" loading="lazy" /></a><figcaption>使い方別に、重視したい数字の早見図<span class="g-zoom">(図を押すと大きく表示します)</span></figcaption></figure>
 ${CASES.map((c) => renderCase(c, all)).join("\n")}
   </section>
 
@@ -202,6 +205,8 @@ ${CASES.map((c) => renderCase(c, all)).join("\n")}
 
   <section class="sec guide-text" id="s-steps">
     <h2 class="sec-h">選ぶ手順</h2>
+    <p>まず、自分に必要なレンズのタイプを確かめましょう。処方箋やいま使っているレンズの箱に書かれた記号でわかります。</p>
+    <figure class="g-fig"><a href="img/rx.svg" target="_blank" rel="noopener"><img src="img/rx.svg" width="760" height="420" alt="コンタクトレンズの処方箋や箱に書かれたBC・PWR・DIA・CYL・AX・ADDの意味を説明した図。CYLとAXがあれば乱視用、ADDがあれば遠近両用" loading="lazy" /></a><figcaption>処方箋・箱の記号の読み方(数字は説明用の例です)<span class="g-zoom">(図を押すと大きく表示します)</span></figcaption></figure>
     <ol class="g-steps">
       <li><strong>使い方を決める</strong><span>1日に何時間つけるか、乾きや疲れが気になるか、外にいる時間が長いかを考えます。</span></li>
       <li><strong>数字で候補を2〜3個にしぼる</strong><span>上の「使い方別の選び方」や<a href="/#spec">スペック比較表</a>を使います。</span></li>
@@ -226,6 +231,11 @@ ${renderAdvisor(products, ROOT)}
 `;
   await mkdir(OUT_DIR, { recursive: true });
   await writeFile(path.join(OUT_DIR, "index.html"), html, "utf-8");
+  // 説明図(docs-template/illust/*.svg)をページの img フォルダーへコピー
+  await mkdir(path.join(OUT_DIR, "img"), { recursive: true });
+  for (const name of ["oxygen", "water", "chart", "rx"]) {
+    await copyFile(path.join(ROOT, "docs-template", "illust", `${name}.svg`), path.join(OUT_DIR, "img", `${name}.svg`));
+  }
   // このページと運営者情報を検索エンジンに知らせるための sitemap
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   const sm = `<?xml version="1.0" encoding="UTF-8"?>

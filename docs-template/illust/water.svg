@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="Noto Sans JP, Hiragino Sans, Noto Sans CJK JP, Meiryo, sans-serif" role="img" aria-label="含水率が高いレンズと低いレンズの乾きやすさの違い">
+<defs><marker id="au" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4A6378"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C2410C"/></marker></defs>
+<rect width="760" height="400" rx="14" fill="#F2F8FD"/>
+<text x="380" y="38" text-anchor="middle" font-size="21" font-weight="700" fill="#15324A">乾燥した部屋で、レンズの水分はどうなる？</text>
+<g transform="translate(40,70)">
+<rect width="320" height="300" rx="12" fill="#fff" stroke="#D6E6F5"/>
+<text x="160" y="32" text-anchor="middle" font-size="17" font-weight="700" fill="#4A6378">含水率が高いレンズ</text>
+<text x="160" y="56" text-anchor="middle" font-size="13" fill="#4A6378">(50%以上)</text>
+<g stroke="#4A6378" stroke-width="2.5" marker-end="url(#au)"><line x1="80" y1="150" x2="70" y2="86"/><line x1="125" y1="140" x2="120" y2="76"/><line x1="170" y1="138" x2="170" y2="74"/><line x1="215" y1="140" x2="220" y2="76"/><line x1="255" y1="150" x2="265" y2="86"/></g>
+<text x="160" y="104" text-anchor="middle" font-size="12.5" fill="#4A6378" opacity="0"> </text>
+<path d="M30,200 Q160,140 290,200 L290,214 Q160,154 30,214 z" fill="#7FB2E2"/>
+<g fill="#1F6FBF"><circle cx="80" cy="188" r="4"/><circle cx="110" cy="176" r="4"/><circle cx="140" cy="168" r="4"/><circle cx="170" cy="166" r="4"/><circle cx="200" cy="170" r="4"/><circle cx="230" cy="178" r="4"/><circle cx="258" cy="190" r="4"/></g>
+<path d="M30,236 Q160,190 290,236" fill="none" stroke="#FCE3D6" stroke-width="16"/>
+<line x1="160" y1="226" x2="160" y2="196" stroke="#C2410C" stroke-width="3" marker-end="url(#ao)"/>
+<text x="160" y="262" text-anchor="middle" font-size="13" fill="#15324A">水分が蒸発しやすく、目の涙を吸い上げることも</text>
+<text x="160" y="288" text-anchor="middle" font-size="14" font-weight="700" fill="#C2410C">→ 乾きを感じやすい傾向</text>
+</g>
+<g transform="translate(400,70)">
+<rect width="320" height="300" rx="12" fill="#fff" stroke="#D6E6F5"/>
+<text x="160" y="32" text-anchor="middle" font-size="17" font-weight="700" fill="#1A63AD">含水率が低いレンズ</text>
+<text x="160" y="56" text-anchor="middle" font-size="13" fill="#4A6378">(50%未満・低含水)</text>
+<g stroke="#4A6378" stroke-width="2.5" marker-end="url(#au)"><line x1="125" y1="140" x2="122" y2="100"/><line x1="200" y1="140" x2="203" y2="100"/></g>
+<path d="M30,200 Q160,140 290,200 L290,214 Q160,154 30,214 z" fill="#B9D3EC"/>
+<g fill="#1F6FBF"><circle cx="110" cy="176" r="4"/><circle cx="170" cy="166" r="4"/><circle cx="230" cy="178" r="4"/></g>
+<path d="M30,236 Q160,190 290,236" fill="none" stroke="#FCE3D6" stroke-width="16"/>
+<text x="160" y="262" text-anchor="middle" font-size="13" fill="#15324A">もともとの水分が少なく、蒸発する量も少ない</text>
+<text x="160" y="288" text-anchor="middle" font-size="14" font-weight="700" fill="#1A63AD">→ 乾きにくい傾向</text>
+</g>
+<text x="380" y="392" text-anchor="middle" font-size="12" fill="#4A6378">※乾きやすさはレンズ表面の加工や目へのなじみ方でも変わります</text>
+</svg>
