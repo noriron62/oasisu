@@ -15,6 +15,7 @@ import { products } from "./products.config.mjs";
 import { articles } from "./articles.config.mjs";
 import { escapeHtml } from "./lib/common.mjs";
 import { renderTopStrip, renderSiteHeader, renderSiteFooter, renderHeadAssets, productNameHtml, TYPE_COLORS } from "./lib/layout.mjs";
+import { renderAdvisor } from "./lib/advisor.mjs";
 import { MAKER_OFFICIAL_SITES, renderLensSpecBody } from "./lib/page-extras.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -301,6 +302,8 @@ ${articles.filter((a) => a.slug !== article.slug).map((a) => `    <a class="side
 </div>
 
 ${renderSiteFooter(products)}
+
+${renderAdvisor(products, ROOT)}
 
 </body>
 </html>
