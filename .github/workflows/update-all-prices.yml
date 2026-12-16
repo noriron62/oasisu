@@ -11,6 +11,7 @@ on:
         options:
           - all
           - oasys-saiyasu
+          - oasys-max-saiyasu
           - oasys-ranshi-saiyasu
           - moist-saiyasu
           - moist-ranshi-saiyasu
