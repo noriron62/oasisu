@@ -1582,5 +1582,8 @@ body.site { background: #fff; margin: 0; color: var(--ink); font-family: "Noto S
 /* 選び方の目安:説明図 */
 .g-fig { margin: 18px 0 26px; }
 .g-fig img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.photo-fig { margin: 18px 0 22px; }
+.photo-fig img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 12px; }
+@media (max-width: 760px) { .photo-fig { margin: 14px 0 18px; } }
 .g-fig figcaption { margin-top: 6px; font-size: 12.5px; color: var(--ink-soft); text-align: center; }
 .g-zoom { display: none; } @media (max-width: 760px) { .g-zoom { display: block; } }

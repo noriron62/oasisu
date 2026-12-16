@@ -175,6 +175,7 @@ ${renderSiteHeader()}
   <section class="sec guide-text" id="s-answer">
     <h2 class="sec-h">先に結論</h2>
     <div class="best-box"><p>全員に当てはまる「いちばん良いレンズ」はありません。合うレンズは、<strong>1日につける時間</strong>、<strong>乾きやすさなど目の状態</strong>、<strong>過ごす場所</strong>で変わります。数字で候補を2〜3個にしぼり、眼科でお試しのレンズをつけて、いちばん楽だったものを選ぶのが、いちばん確実な選び方です。</p><a class="btn-orange" href="#" data-adv-open>質問に答えて候補を探す →</a></div>
+    <figure class="photo-fig"><img src="/images/photo-lenses-pair.jpg" width="1200" height="675" alt="2枚のコンタクトレンズのイメージ" loading="lazy" /></figure>
   </section>
 
   <section class="sec guide-text" id="s-numbers">
@@ -200,6 +201,7 @@ ${CASES.map((c) => renderCase(c, all)).join("\n")}
 
   <section class="sec guide-text" id="s-fit">
     <h2 class="sec-h">数字より大事なこと</h2>
+    <figure class="photo-fig"><img src="/images/photo-insert.jpg" width="1200" height="675" alt="鏡を見ながらコンタクトレンズをつける女性のイメージ" loading="lazy" /></figure>
     <p>実際のつけ心地をいちばん左右するのは、ベースカーブ(BC)や直径(DIA)が自分の目に合っているか、いわゆるフィッティングです。涙の量や目の形との相性も大きく影響します。カタログの数字が優れていても、合わないレンズは乾いたり、ずれたり、見え方が安定しなかったりします。乱視用はレンズの向きが安定するか、遠近両用は遠く・手元の見え方が自分に合うかも、つけてみないとわかりません。</p>
   </section>
 
