@@ -73,6 +73,7 @@ export const products = [
       if (!name) return false;
       const n = name.replace(/\s/g, "");
       if (/(乱視|トーリック|toric)/i.test(n)) return false; // 乱視用は別商品として除外
+      if (/(MAX|マックス)/i.test(n)) return false; // オアシスMAXは別商品として除外
       return /アキュビュー/.test(n) && /オアシス/.test(n);
     },
 
@@ -192,6 +193,128 @@ export const products = [
   // 2. ワンデーアキュビューオアシス 乱視用
   // ------------------------------------------------------------------
   {
+    id: "oasys-max-saiyasu",
+    addedOn: "2026-12-16",
+    slug: "oasys-max-saiyasu",
+    outputDir: "docs-oasys-max",
+    siteName: "ワンデーアキュビューオアシスMAX最安値通販価格情報",
+    seoTitle: "ワンデーアキュビューオアシスMAX 最安値【毎日更新】楽天・Yahoo!比較",
+    theme: { accent: "#0C6E6B", gold: "#B8892B" },
+    historyUnitKey: "bundle",
+    searchKeyword: "ワンデーアキュビューオアシスMAX 90枚",
+    metaDescription:
+      "ワンデーアキュビューオアシスMAXの楽天市場・Yahoo!ショッピングの価格を毎日調べ、90枚×2箱セット・90枚1箱の最安値を1枚あたりで比較しています。",
+    subtitle:
+      "「90枚×2箱」「90枚1箱」それぞれの単位を基準に、楽天市場・Yahoo!ショッピングの価格を毎日チェックし、それぞれのショップ別最安値トップ5を掲載しています。",
+    productSchemaName: "ワンデーアキュビューオアシスMAX 90枚入り",
+    brandName: "ACUVUE",
+    brand: "ジョンソン・エンド・ジョンソン(アキュビュー)",
+    brandKey: "acuvue",
+    // メーカー公式の仕様(J&J技術仕様・添付文書で2026-12-16に確認)
+    specs: {
+      material: "senofilcon A(シリコーンハイドロゲル)",
+      water: 38,
+      dk: 121,
+      uv: true,
+      origin: "海外",
+      type: "標準（近視）",
+    },
+    shortName: "ワンデーアキュビューオアシスMAX",
+
+    /** 商品名が「ワンデーアキュビューオアシスMAX」(乱視用・遠近両用ではない)であることを確認する */
+    isCorrectProduct(name) {
+      if (!name) return false;
+      const n = name.replace(/\s/g, "");
+      if (/(乱視|トーリック|toric|マルチ|遠近)/i.test(n)) return false;
+      return /アキュビュー/.test(n) && /オアシス/.test(n) && /(MAX|マックス)/i.test(n);
+    },
+
+    compare: {
+      ids: ["oasys-saiyasu", "dailies-total-one-saiyasu", "precision1-saiyasu"],
+      points: [
+        { title: "通常のオアシスとの違い", html: "<p>素材(senofilcon A)・含水率38%・酸素透過率121は、通常のワンデーアキュビューオアシスと同じです。違いは2つの新しい技術で、涙を安定させてうるおいを保つ「ティアステイブル テクノロジー」と、散乱しやすい短い波長の光(HEV、380〜450nm)を約60%以上カットする「HEVフィルター」が加わっています。そのぶん1枚あたりは通常のオアシスより高くなりやすいので、上の表で今日の差を確かめてください。</p>" },
+        { title: "パソコンやスマホを長く見る方向け", html: "<p>ジョンソン・エンド・ジョンソンは、オアシスMAXを「アキュビュー」史上最高の快適性とうるおいを目指したレンズとしています。画面を長く見る日が多く、夕方の見えにくさや疲れが気になる方が、通常のオアシスから試す候補になります。合うかどうかは目の状態によって違うので、変えるときは眼科でお試しのレンズをつけて確かめてください。</p>" },
+        { title: "トータルワン・プレシジョンワンとの比較", html: "<p>同じシリコーンハイドロゲル素材のレンズでは、酸素透過率はデイリーズトータルワン(156)がもっとも高く、オアシスMAX(121)、プレシジョンワン(100)と続きます。UVカットはオアシスMAXとプレシジョンワンにあり、トータルワンにはありません。</p>" },
+      ],
+    },
+
+    units: [
+      {
+        key: "bundle",
+        label: "90枚×2箱セット",
+        totalLenses: 180,
+        heroLabel: "本日の総合最安値（1枚あたり）",
+        heroName: "ワンデーアキュビューオアシスMAX 90枚入り×2箱セット(180枚)",
+        priceHint: { min: 17000, max: 26000 },
+        introHtml: "",
+        matches(name) {
+          if (!name) return false;
+          const n = stripShippingPromoText(name.replace(/\s/g, ""));
+          if (/単品/.test(n)) return false;
+          if (/(1箱)/.test(n) && !/2箱/.test(n)) return false;
+          if (/180枚/.test(n)) return true;
+          const has90 = /90/.test(n);
+          const has2Box = /(2箱|×2箱|ｘ2箱|x2箱|2箱セット|90.{0,4}×2|90.{0,4}x2|90.{0,4}ｘ2)/i.test(n);
+          return has90 && has2Box;
+        },
+      },
+      {
+        key: "single90",
+        label: "90枚1箱",
+        totalLenses: 90,
+        heroLabel: "本日の総合最安値（1枚あたり）",
+        heroName: "ワンデーアキュビューオアシスMAX 90枚1箱",
+        priceHint: { min: 8500, max: 13500 },
+        introHtml: "",
+        matches(name) {
+          if (!name) return false;
+          const n = stripShippingPromoText(name.replace(/\s/g, ""));
+          if (/(2箱|3箱|4箱|5箱|6箱|180枚|270枚|360枚)/.test(n)) return false;
+          return /90/.test(n);
+        },
+      },
+    ],
+
+    productIntroHtml: `    <h2 class="section-heading">90枚パックで比べています</h2>
+    <p>
+      ワンデーアキュビューオアシスMAXは、30枚入りと90枚入りがあり、多くのショップで
+      <strong>90枚入りのほうが1枚あたりが安く</strong>設定されています。そのため当サイトでは、
+      90枚×2箱セット(180枚)と90枚1箱の2つの単位で、楽天市場・Yahoo!ショッピングの価格を比べています。
+    </p>
+    <p class="note">
+      ※ 「処方指示書の提出が必要」と書かれた商品は比較から外しています。
+      コンタクトレンズは高度管理医療機器です。購入前に眼科で検査を受け、定期的に検診を受けてください。
+    </p>`,
+
+    productInfoHeading: "ワンデーアキュビューオアシスMAXとは",
+    productInfoHtml: `        <p>
+          ワンデーアキュビューオアシスMAXは、ジョンソン・エンド・ジョンソンが2024年7月に発売した、
+          1日使い捨てのコンタクトレンズです。通常のワンデーアキュビューオアシスと同じ
+          シリコーンハイドロゲル素材(senofilcon A)を使い、酸素を通しやすいのが特徴です。
+        </p>
+        <h3>ティアステイブル テクノロジー</h3>
+        <p>
+          レンズ全体とその表面に保湿成分を行き渡らせる製法で、涙を安定させ、
+          うるおいが続きやすいように設計されています。
+        </p>
+        <h3>HEVフィルター</h3>
+        <p>
+          散乱しやすい短い波長の光(HEV:380〜450nm)を約60%以上カットし、
+          色鮮やかで快適な見え方を目指したレンズです。UVカット機能もあります
+          (UVカットは補助的なもので、サングラス等の代わりにはなりません)。
+        </p>
+        <h3>こんな方に向いています</h3>
+        <ul>
+          <li>パソコンやスマホを長く見る日が多い方</li>
+          <li>今オアシスを使っていて、うるおいや見え方をもう一段よくしたい方</li>
+          <li>酸素を通しやすいシリコーンハイドロゲル素材を選びたい方</li>
+        </ul>
+        <p class="note">
+          ※ 度数・カーブなどの詳細仕様は変更される場合があります。ご購入前に、各販売店の
+          商品ページやメーカーの公式情報で最新の仕様をご確認ください。
+        </p>`,
+  },
+  {
     id: "oasys-ranshi-saiyasu",
     compare: {
       ids: ["moist-ranshi-saiyasu", "precision1-toric-saiyasu", "seed-ranshi-saiyasu"],
@@ -244,6 +367,7 @@ export const products = [
       const n = name.replace(/\s/g, "");
       const negatesRanshi = /(非乱視|乱視用ではな|乱視無し|乱視なし)/.test(n);
       if (negatesRanshi) return false;
+      if (/(MAX|マックス)/i.test(n)) return false; // オアシスMAX乱視用は別商品
       return (
         /アキュビュー/.test(n) &&
         /オアシス/.test(n) &&
