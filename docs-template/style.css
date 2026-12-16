@@ -1534,6 +1534,8 @@ body.site { background: #fff; margin: 0; color: var(--ink); font-family: "Noto S
 /* トップ:選び方の案内 */
 .t-guide { display: flex; align-items: center; gap: 18px; margin: -18px 0 44px; padding: 18px 20px; background: var(--sky); border: 1px solid var(--line); border-radius: 10px; }
 .t-guide-text { flex: 1; }
+.t-guide-img { flex: 0 0 168px; width: 168px; height: 112px; object-fit: cover; object-position: 35% 40%; border-radius: 8px; }
+@media (max-width: 760px) { .t-guide-img { flex: none; width: 100%; height: 170px; } }
 .t-guide-h { margin: 0 0 4px; font-weight: 900; font-size: 16.5px; color: var(--ink); }
 .t-guide-h::before { content: "?"; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-right: 8px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 13px; vertical-align: 2px; }
 .t-guide-text p:not(.t-guide-h) { margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.8; }
