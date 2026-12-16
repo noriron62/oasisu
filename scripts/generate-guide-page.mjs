@@ -194,7 +194,7 @@ ${renderSiteHeader()}
 
   <section class="sec guide-text" id="s-cases">
     <h2 class="sec-h">使い方別の選び方</h2>
-    <p class="sec-lead">候補の商品と1枚あたりの値段は、毎日の価格の更新にあわせて自動で入れかわります。</p>
+    <p class="sec-lead">候補の商品と1枚あたりの値段は、毎日調べている最新の価格をもとにしています。</p>
     <figure class="g-fig"><a href="img/chart.svg" target="_blank" rel="noopener"><img src="img/chart.svg" width="760" height="430" alt="1日10時間以上つける人は酸素透過率、乾きやすい人は含水率と素材、時間が短い人は値段、外にいる時間が長い人はUVカットを見る、という早見図" loading="lazy" /></a><figcaption>使い方別に、重視したい数字の早見図<span class="g-zoom">(図を押すと大きく表示します)</span></figcaption></figure>
 ${CASES.map((c) => renderCase(c, all)).join("\n")}
   </section>
