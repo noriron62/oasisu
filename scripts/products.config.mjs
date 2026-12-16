@@ -275,6 +275,46 @@ export const products = [
       },
     ],
 
+    // 処方箋不要ショップのセクションを入れた分、楽天/Yahoo!ランキングは各ベスト3に絞る
+    rankingTopN: 3,
+
+    // 「処方箋不要」を明言している専門ショップ
+    rxFreeShops: {
+      quantities: [1, 2, 4, 6],
+      shops: [
+        {
+          name: "レンズモード",
+          // 送料: 300円×箱数（最低1,000円）
+          shippingFor: (boxes) => Math.max(300 * boxes, 1000),
+          // JavaScriptで価格を表示する作りのため自動取得ができない。
+          // 商品価格は固定値（staticPrice、2026-12-16確認）で運用し、運営者が定期的に
+          // （目安2週間ごと）手動で最新価格に更新する方針とする。
+          pages: {
+            1: {
+              staticPrice: 5980,
+              affiliateUrl:
+                "https://px.a8.net/svt/ejp?a8mat=25PI8T+9SI0AA+76W+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.lensmode.com%2Fgoods%2Findex%2Fgc%2FJOS1M%2F",
+            },
+            2: {
+              staticPrice: 11956,
+              affiliateUrl:
+                "https://px.a8.net/svt/ejp?a8mat=25PI8T+9SI0AA+76W+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.lensmode.com%2Fgoods%2Findex%2Fgc%2FJOS1M%212%2F",
+            },
+            4: {
+              staticPrice: 23900,
+              affiliateUrl:
+                "https://px.a8.net/svt/ejp?a8mat=25PI8T+9SI0AA+76W+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.lensmode.com%2Fgoods%2Findex%2Fgc%2FJOS1M%214%2F",
+            },
+            6: {
+              staticPrice: 35844,
+              affiliateUrl:
+                "https://px.a8.net/svt/ejp?a8mat=25PI8T+9SI0AA+76W+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.lensmode.com%2Fgoods%2Findex%2Fgc%2FJOS1M%216%2F",
+            },
+          },
+        },
+      ],
+    },
+
     productIntroHtml: `    <h2 class="section-heading">90枚パックで比べています</h2>
     <p>
       ワンデーアキュビューオアシスMAXは、30枚入りと90枚入りがあり、多くのショップで
