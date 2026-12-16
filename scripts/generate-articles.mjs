@@ -279,7 +279,8 @@ ${renderSpecRangeSection(rows, article)}
 
   <section class="sec article-guide" id="s-guide">
     <h2 class="sec-h">${escapeHtml(article.guideHeading)}</h2>
-${article.guideHtml}
+${article.photo ? `    <figure class="photo-fig"><img src="${article.photo.src}" width="1200" height="675" alt="${escapeHtml(article.photo.alt)}" loading="lazy" /></figure>
+` : ""}${article.guideHtml}
   </section>
 
   <p class="updated-small">価格は楽天市場・Yahoo!ショッピングを毎日調べた時点のもので、実際の購入時の価格・送料・在庫とは異なる場合があります。最新の情報は各ショップのページでご確認ください。【広告】本サイトは広告を含みます。</p>

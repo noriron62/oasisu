@@ -9,6 +9,7 @@
 export const articles = [
   {
     slug: "ranshi-oneday",
+    photo: { src: "/images/photo-splash-1.jpg", alt: "水しぶきの中のコンタクトレンズのイメージ" },
     specType: "乱視用", // products.config.mjs の specs.type と一致する商品を集める
     navLabel: "乱視用ワンデー",
     title: "乱視用ワンデーコンタクトの最安値比較【毎日更新】",
@@ -25,6 +26,7 @@ export const articles = [
   },
   {
     slug: "enkin-oneday",
+    photo: { src: "/images/photo-splash-2.jpg", alt: "水しぶきとコンタクトレンズのイメージ" },
     specType: "遠近両用",
     navLabel: "遠近両用ワンデー",
     title: "遠近両用ワンデーコンタクトの最安値比較【毎日更新】",
@@ -41,6 +43,7 @@ export const articles = [
   },
   {
     slug: "kinshi-oneday",
+    photo: { src: "/images/photo-lenses-water.jpg", alt: "水面に置かれた2枚のコンタクトレンズのイメージ" },
     specType: "標準（近視）",
     navLabel: "近視用ワンデー",
     title: "近視用ワンデーコンタクトの最安値比較【毎日更新】",
