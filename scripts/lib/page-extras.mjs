@@ -38,7 +38,7 @@ function pastAverage(history, today) {
  * unitLabel: その比較単位の表示名(例:「6箱(192枚)」)
  * history: 価格推移の記録(1箱あたりの価格)。今日の分を含む
  */
-export function renderConclusionSection({ productName, overallBest, unitLabel, history, today, rxFreeBest }) {
+export function renderConclusionSection({ productName, overallBest, unitLabel, history, today, rxFreeBest, mallRxNote }) {
   if (!overallBest) return "";
   const lensesPerBox = overallBest.lensesPerBox || 30;
   const perBoxToday = Math.round(overallBest.rawUnitPrice * lensesPerBox);
@@ -63,8 +63,14 @@ export function renderConclusionSection({ productName, overallBest, unitLabel, h
     rxFreeSentence = `<p style="font-size:13px;color:#4A6378">処方箋不要のショップでは、${escapeHtml(rxFreeBest.shop)}の${escapeHtml(rxFreeBest.unitLabel)}が1枚あたり${yen(rxFreeBest.unitPrice)}円です。</p>`;
   }
 
+  // 楽天・Yahoo!のショップで処方箋の提出が一般的な商品だけに出す短い注意書き
+  const mallRxSentence = mallRxNote
+    ? `<p style="font-size:13px;color:#4A6378">${escapeHtml(mallRxNote)}</p>`
+    : "";
+
   return `<div class="best-box">
       <p>${sentence}</p>
+      ${mallRxSentence}
       ${rxFreeSentence}
       <a class="btn-orange" href="${escapeHtml(overallBest.url)}" target="_blank" rel="noopener sponsored">このショップで見る →</a>
     </div>`;

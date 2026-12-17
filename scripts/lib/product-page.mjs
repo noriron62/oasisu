@@ -193,6 +193,7 @@ export function renderProductPage(ctx) {
       history: historyForExtras,
       today: todayJstDateString(),
       rxFreeBest: rxFreeBestForHistory,
+      mallRxNote: product.mallRxNote || "",
     }),
     UPDATED_TEXT: escapeHtml(formatUpdatedText(updatedAt)),
     RX_FREE_SECTION: rxFreeSectionHtml
