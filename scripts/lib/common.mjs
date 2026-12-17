@@ -179,7 +179,7 @@ export function isPrescriptionFree(text) {
   if (!text) return true;
   const n = text.replace(/\s/g, "");
   const requiresPrescription =
-    /(処方箋あり|要処方箋|処方箋必要|処方箋提出|処方箋が必要|処方箋を提出)/;
+    /(処方箋あり|要処方箋|処方箋必要|処方箋提出|処方箋が必要|処方箋を提出|処方箋[(（]指示書[)）](の提出が必要|が必要|を提出して|の提出をお願い)|要処方指示書|処方指示書(の提出が必要|が必要|を提出して|の提出をお願い))/;
   return !requiresPrescription.test(n);
 }
 
