@@ -1211,6 +1211,8 @@ export const products = [
   // ------------------------------------------------------------------
   {
     id: "myday-saiyasu",
+    // 「本日の最安値」欄に添える短い注意書き
+    mallRxNote: "※ 楽天市場・Yahoo!ショッピングのショップでは、購入後に処方箋の提出が必要です。",
     addedOn: "2026-12-17",
     slug: "myday-saiyasu",
     outputDir: "docs-myday",
