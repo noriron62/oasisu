@@ -198,7 +198,6 @@ export const products = [
     slug: "oasys-max-saiyasu",
     outputDir: "docs-oasys-max",
     siteName: "ワンデーアキュビューオアシスMAX最安値通販価格情報",
-    seoTitle: "ワンデーアキュビューオアシスMAX 最安値【毎日更新】楽天・Yahoo!比較",
     theme: { accent: "#0C6E6B", gold: "#B8892B" },
     historyUnitKey: "bundle",
     searchKeyword: "ワンデーアキュビューオアシスMAX 90枚",
@@ -1219,7 +1218,6 @@ export const products = [
     slug: "myday-saiyasu",
     outputDir: "docs-myday",
     siteName: "マイデイ最安値通販価格情報",
-    seoTitle: "マイデイ(クーパービジョン) 最安値【毎日更新】楽天・Yahoo!比較",
     theme: { accent: "#3F8A2E", gold: "#E3A72F" },
     historyUnitKey: "bundle",
     searchKeyword: "マイデイ",
@@ -1456,7 +1454,6 @@ export const products = [
     searchKeyword: "ワンデーピュアうるおいプラス",
     // 検索結果に出るtitle・description。Googleは毎日ページを読み直すわけではないので、
     // 日付や具体的な値段は入れない(古い値段が検索結果に残るのを防ぐため)。
-    seoTitle: "シード ワンデーピュアうるおいプラス 最安値【毎日更新】楽天・Yahoo!比較",
     metaDescription:
       "シード ワンデーピュアうるおいプラスは結局どこが一番安い？楽天・Yahoo!ショッピングの価格を毎日調べ、総額と1枚あたりの価格で比較。32枚・96枚のセット別の最安値と、過去30日の価格の動きがひと目でわかります。",
     subtitle:
@@ -1856,7 +1853,6 @@ export const products = [
     historyUnitKey: "box6", // 価格推移グラフで記録する比較単位（6箱が実勢価格でも最安のため）
     searchKeyword: "ワンデーピュアうるおいプラス 乱視用",
     // 検索結果に出るtitle・description(日付や具体的な値段は入れない。seed-saiyasuと同じ理由)
-    seoTitle: "シード ワンデーピュアうるおいプラス 乱視用 最安値【毎日更新】楽天・Yahoo!比較",
     metaDescription:
       "シード ワンデーピュアうるおいプラス乱視用は結局どこが一番安い？楽天・Yahoo!ショッピングの価格を毎日調べ、総額と1枚あたりの価格で比較。1箱〜6箱のまとめ買い別の最安値と、過去30日の価格の動きがひと目でわかります。",
     subtitle:
