@@ -162,7 +162,8 @@ export function renderProductPage(ctx) {
     `<p style="border:1px dashed #B9D3EC;border-radius:6px;padding:20px;text-align:center;font-size:13px;color:#4A6378">価格の記録を始めたばかりです。記録が2日分以上たまると、ここに過去30日の最安値の動きをグラフで表示します。</p>`;
 
   return renderTemplate(template, {
-    HEAD_TITLE: escapeHtml(product.seoTitle || `${product.siteName}｜楽天・Yahoo!ショッピング比較`),
+    // 検索結果のタイトルは全商品同じ形。ページの見出し(H1)と同じ言葉で始める
+    HEAD_TITLE: escapeHtml(product.seoTitle || `${name} 最安値【毎日更新】楽天・Yahoo!比較`),
     META_DESCRIPTION: escapeHtml(product.metaDescription),
     PAGE_TITLE: escapeHtml(product.siteName),
     CANONICAL_URL: escapeHtml(canonicalUrl),
@@ -183,7 +184,7 @@ export function renderProductPage(ctx) {
     TAG_COLOR: TYPE_COLORS[type],
     TAG_TEXT: escapeHtml(`${type}・${product.brand || ""}・1日使い捨て`),
     H1_LINE1: escapeHtml(base),
-    H1_LINE2: escapeHtml(`${suffix ? suffix + " " : ""}最安値`),
+    H1_LINE2: escapeHtml(suffix ? suffix + " " : ""),
     SUBTITLE: escapeHtml(product.subtitle || ""),
     STATS: stats,
     CONCLUSION: renderConclusionSection({
