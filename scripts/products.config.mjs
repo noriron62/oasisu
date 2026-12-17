@@ -1207,6 +1207,229 @@ export const products = [
   },
 
   // ------------------------------------------------------------------
+  // マイデイ(クーパービジョン)
+  // ------------------------------------------------------------------
+  {
+    id: "myday-saiyasu",
+    addedOn: "2026-12-17",
+    slug: "myday-saiyasu",
+    outputDir: "docs-myday",
+    siteName: "マイデイ最安値通販価格情報",
+    seoTitle: "マイデイ(クーパービジョン) 最安値【毎日更新】楽天・Yahoo!比較",
+    theme: { accent: "#3F8A2E", gold: "#E3A72F" },
+    historyUnitKey: "bundle",
+    searchKeyword: "マイデイ",
+    metaDescription:
+      "クーパービジョンのマイデイ(MyDay)の楽天市場・Yahoo!ショッピングの価格を毎日調べ、90枚×2箱・90枚1箱・30枚×2箱の最安値を1枚あたりで比較。処方箋なしで買えるショップの価格も載せています。",
+    subtitle:
+      "「90枚×2箱」「90枚1箱」「2箱」それぞれの単位を基準に、楽天市場・Yahoo!ショッピングの価格を毎日チェックし、それぞれのショップ別最安値を掲載しています。",
+    productSchemaName: "マイデイ 90枚入り×2箱セット（180枚）",
+    brandName: "MyDay",
+    brand: "クーパービジョン",
+    brandKey: "coopervision",
+    // メーカー公式の製品ページで2026-12-17に確認
+    specs: {
+      material: "stenfilcon A(シリコーンハイドロゲル)",
+      water: 54,
+      dk: 100,
+      uv: true,
+      origin: "海外",
+      type: "標準（近視）",
+    },
+    shortName: "マイデイ",
+    lensSpec: {
+      source: { name: "クーパービジョン公式 製品ページ", url: "https://coopervision.jp/contact-lenses/myday" },
+      checkedOn: "2026年12月",
+      bc: "8.4mm / 8.7mm",
+      dia: "14.2mm",
+      list: [
+        { label: "BC8.4mmの度数", value: "+6.00D〜-12.00D(+5.00Dまでと-6.00Dまでは0.25Dステップ、それより強い度数は0.50Dステップ)" },
+        { label: "BC8.7mmの度数", value: "-0.25D〜-12.00D" },
+      ],
+    },
+    rankingTopN: 3,
+
+    // 「処方箋不要」を明言している専門ショップ
+    rxFreeShops: {
+      quantities: [1, 2, 4, 6],
+      shops: [
+        {
+          name: "レンズモード",
+          // 送料: 300円×箱数（最低1,000円）
+          shippingFor: (boxes) => Math.max(300 * boxes, 1000),
+          // JavaScriptで価格を表示する作りのため自動取得ができない。
+          // 商品価格は固定値（staticPrice、2026-12-17確認）で運用し、
+          // 運営者が定期的に（目安2週間ごと）手動で最新価格に更新する。
+          pages: {
+            1: {
+              staticPrice: 3210,
+              affiliateUrl:
+                "https://px.a8.net/svt/ejp?a8mat=25PI8T+9SI0AA+76W+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.lensmode.com%2Fgoods%2Findex%2Fgc%2FCM1%2F",
+            },
+            2: {
+              staticPrice: 6416,
+              affiliateUrl:
+                "https://px.a8.net/svt/ejp?a8mat=25PI8T+9SI0AA+76W+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.lensmode.com%2Fgoods%2Findex%2Fgc%2FCM1%212%2F",
+            },
+            4: {
+              staticPrice: 12820,
+              affiliateUrl:
+                "https://px.a8.net/svt/ejp?a8mat=25PI8T+9SI0AA+76W+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.lensmode.com%2Fgoods%2Findex%2Fgc%2FCM1%214%2F",
+            },
+            6: {
+              staticPrice: 19224,
+              affiliateUrl:
+                "https://px.a8.net/svt/ejp?a8mat=25PI8T+9SI0AA+76W+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.lensmode.com%2Fgoods%2Findex%2Fgc%2FCM1%216%2F",
+            },
+          },
+        },
+        {
+          name: "レンズラボ",
+          // 送料: 全国一律700円
+          shippingFor: () => 700,
+          pages: {
+            1: {
+              scrapeUrl: "https://www.lens-labo.com/item/detail?itemcd=L0014-1",
+              affiliateUrl:
+                "https://px.a8.net/svt/ejp?a8mat=2ZH1FY+BRCL9U+3SZ4+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.lens-labo.com%2Fitem%2Fdetail%3Fitemcd%3DL0014-1",
+            },
+            2: {
+              scrapeUrl: "https://www.lens-labo.com/item/detail?itemcd=L0014-2",
+              affiliateUrl:
+                "https://px.a8.net/svt/ejp?a8mat=2ZH1FY+BRCL9U+3SZ4+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.lens-labo.com%2Fitem%2Fdetail%3Fitemcd%3DL0014-2",
+            },
+            4: {
+              scrapeUrl: "https://www.lens-labo.com/item/detail?itemcd=L0014-4",
+              affiliateUrl:
+                "https://px.a8.net/svt/ejp?a8mat=2ZH1FY+BRCL9U+3SZ4+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.lens-labo.com%2Fitem%2Fdetail%3Fitemcd%3DL0014-4",
+            },
+            6: {
+              scrapeUrl: "https://www.lens-labo.com/item/detail?itemcd=L0014-6",
+              affiliateUrl:
+                "https://px.a8.net/svt/ejp?a8mat=2ZH1FY+BRCL9U+3SZ4+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.lens-labo.com%2Fitem%2Fdetail%3Fitemcd%3DL0014-6",
+            },
+          },
+        },
+      ],
+    },
+
+    /** 商品名が「マイデイ」(乱視用・遠近両用ではない)であることを確認する */
+    isCorrectProduct(name) {
+      if (!name) return false;
+      const n = name.replace(/\s/g, "");
+      if (/(トーリック|toric|乱視|マルチ|遠近)/i.test(n)) return false;
+      return /(マイデイ|マイデー|myday)/i.test(n);
+    },
+
+    compare: {
+      ids: ["precision1-saiyasu", "oasys-saiyasu", "dailies-total-one-saiyasu"],
+      points: [
+        { title: "シリコーンハイドロゲルなのに含水率は54%", html: "<p>マイデイは、酸素をよく通すシリコーンハイドロゲル素材のワンデーです。同じ素材のオアシス(38%)やトータルワン(33%)と比べると含水率が高く、プレシジョンワン(51%)に近い数値です。クーパービジョンは、少ないシリコーンで酸素を通す「スマートシリコーン」という作りで、やわらかさと酸素の通しやすさを両立させたとしています。</p>" },
+        { title: "酸素透過率はプレシジョンワンと同じ100", html: "<p>酸素透過率(Dk/t)は100で、プレシジョンワンと同じです。いちばん高いのはトータルワン(156)、次がオアシス(121)です。UVカットはマイデイ・プレシジョンワン・オアシスにあり、トータルワンにはありません。</p>" },
+        { title: "処方箋の扱いに注意", html: "<p>クーパービジョンの販売方針により、楽天市場やYahoo!ショッピングでは、購入時に処方箋(指示書)の提出を求めるショップが多い商品です。処方箋を用意できない方は、このページの「処方箋なしで買えるショップ」もあわせて見てください。どちらの場合も、眼科で検査を受けてから購入してください。</p>" },
+      ],
+    },
+
+    units: [
+      {
+        key: "bundle",
+        label: "90枚×2箱セット",
+        totalLenses: 180,
+        heroLabel: "本日の総合最安値（1枚あたり）",
+        heroName: "マイデイ 90枚入り×2箱セット(180枚)",
+        priceHint: { min: 10500, max: 17000 },
+        hintedKeyword: "マイデイ 90枚",
+        introHtml: "",
+        matches(name) {
+          if (!name) return false;
+          const n = stripShippingPromoText(name.replace(/\s/g, ""));
+          if (/単品/.test(n)) return false;
+          if (/(1箱)/.test(n) && !/2箱/.test(n)) return false;
+          if (/180枚/.test(n)) return true;
+          const has90 = /90/.test(n);
+          const has2Box = /(2箱|×2箱|ｘ2箱|x2箱|2箱セット|90.{0,4}×2|90.{0,4}x2|90.{0,4}ｘ2)/i.test(n);
+          return has90 && has2Box;
+        },
+      },
+      {
+        key: "single90",
+        label: "90枚1箱",
+        totalLenses: 90,
+        heroLabel: "本日の総合最安値（1枚あたり）",
+        heroName: "マイデイ 90枚1箱",
+        priceHint: { min: 5500, max: 9000 },
+        introHtml: "",
+        matches(name) {
+          if (!name) return false;
+          const n = stripShippingPromoText(name.replace(/\s/g, ""));
+          if (/(2箱|3箱|4箱|5箱|6箱|60枚|180枚|270枚|360枚)/.test(n)) return false;
+          return /90/.test(n);
+        },
+      },
+      {
+        key: "box2",
+        label: "2箱(標準サイズ・60枚)",
+        totalLenses: 60,
+        heroLabel: "本日の総合最安値（1枚あたり）",
+        heroName: "マイデイ 2箱セット(60枚・標準サイズ)",
+        priceHint: { min: 4500, max: 7500 },
+        introHtml: "",
+        matches(name) {
+          if (!name) return false;
+          const n = stripShippingPromoText(name.replace(/\s/g, ""));
+          if (/単品/.test(n)) return false;
+          if (/90/.test(n)) return false;
+          if (/(3箱|4箱|5箱|6箱)/.test(n)) return false;
+          return /2箱/.test(n);
+        },
+      },
+    ],
+
+    productIntroHtml: `    <h2 class="section-heading">90枚パックを中心に比べています</h2>
+    <p>
+      マイデイには30枚入りと90枚入りがあり、多くのショップで<strong>90枚入りのほうが1枚あたりが安く</strong>
+      設定されています。当サイトでは、90枚×2箱セット(180枚)・90枚1箱・30枚入りの2箱の3つの単位で、
+      楽天市場・Yahoo!ショッピングの価格を比べています。
+    </p>
+    <p>
+      マイデイは、楽天市場・Yahoo!ショッピングでは処方箋(指示書)の提出を求めるショップが多い商品です。
+      商品名や説明文に処方箋が必要と書かれた商品は比較から外していますが、購入前に各ショップの商品ページでも
+      確かめてください。処方箋なしで買いたい方向けに、処方箋不要のショップの価格も載せています。
+    </p>
+    <p class="note">
+      ※ コンタクトレンズは高度管理医療機器です。処方箋の有無にかかわらず、購入前に眼科で検査を受け、
+      定期的に検診を受けてください。
+    </p>`,
+
+    productInfoHeading: "マイデイとは",
+    productInfoHtml: `        <p>
+          マイデイは、クーパービジョンの1日使い捨てコンタクトレンズです。酸素をよく通す
+          シリコーンハイドロゲル素材(stenfilcon A)を使いながら、含水率は54%と高めで、
+          やわらかいつけ心地を目指したレンズです。
+        </p>
+        <h3>スマートシリコーン</h3>
+        <p>
+          シリコーンを酸素の通り道として効率よく配置する独自の作りで、使うシリコーンの量を
+          おさえ、そのぶん水になじむ素材を多くしたとされています。酸素透過率(Dk/t)は100です。
+        </p>
+        <h3>UVカット</h3>
+        <p>
+          紫外線吸収率はUV-A 87%、UV-B 97%です(メーカー公式の数値)。UVカットは補助的なもので、
+          サングラス等の代わりにはなりません。
+        </p>
+        <h3>こんな方に向いています</h3>
+        <ul>
+          <li>酸素を通しやすいシリコーンハイドロゲル素材を選びたい方</li>
+          <li>シリコーンハイドロゲルの硬さが気になったことがある方</li>
+          <li>90枚パックでまとめ買いしたい方</li>
+        </ul>
+        <p class="note">
+          ※ 度数・カーブなどの詳細仕様は変更される場合があります。ご購入前に、各販売店の
+          商品ページやメーカーの公式情報で最新の仕様をご確認ください。
+        </p>`,
+  },
+
+  // ------------------------------------------------------------------
   // 6. シードワンデーピュアうるおいプラス
   // ------------------------------------------------------------------
   {
