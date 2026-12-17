@@ -905,6 +905,8 @@ export const products = [
   // ------------------------------------------------------------------
   {
     id: "proclear-saiyasu",
+    // 「本日の最安値」欄に添える短い注意書き
+    mallRxNote: "※ 楽天市場・Yahoo!ショッピングのショップでは、購入後に処方箋の提出が必要です。",
     compare: {
       ids: ["medalist-saiyasu", "moist-saiyasu", "biotrue-oneday-saiyasu"],
       points: [
@@ -2483,6 +2485,8 @@ export const products = [
   // ------------------------------------------------------------------
   {
     id: "proclear-multifocal-saiyasu",
+    // 「本日の最安値」欄に添える短い注意書き
+    mallRxNote: "※ 楽天市場・Yahoo!ショッピングのショップでは、購入後に処方箋の提出が必要です。",
     compare: {
       ids: ["moist-multifocal-saiyasu", "seed-multistage-saiyasu", "biotrue-oneday-multifocal-saiyasu"],
       points: [
