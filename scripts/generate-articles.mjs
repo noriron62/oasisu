@@ -13,7 +13,8 @@ import { fileURLToPath } from "node:url";
 
 import { products } from "./products.config.mjs";
 import { articles } from "./articles.config.mjs";
-import { escapeHtml } from "./lib/common.mjs";
+import { escapeHtml, todayJstDateString } from "./lib/common.mjs";
+import { computePriceDrops, renderRecentDropsBox } from "./lib/price-drops.mjs";
 import { renderTopStrip, renderSiteHeader, renderSiteFooter, renderHeadAssets, productNameHtml, TYPE_COLORS } from "./lib/layout.mjs";
 import { renderAdvisor } from "./lib/advisor.mjs";
 import { MAKER_OFFICIAL_SITES, renderLensSpecBody } from "./lib/page-extras.mjs";
@@ -292,6 +293,7 @@ ${article.photo ? `    <figure class="photo-fig"><img src="${article.photo.src}"
     <p class="side-h" style="background:${color}">${escapeHtml(article.navLabel)}${rows.length}商品</p>
 ${rows.map((r) => `    <a class="side-link" href="${r.url}"><span>${productNameHtml(r.name)}</span><span class="p">${yen(r.perLens)}円</span></a>`).join("\n")}
   </nav>
+  ${renderRecentDropsBox({ drops: computePriceDrops({ products, root: ROOT, today: todayJstDateString() }), type: article.navLabel.replace("ワンデー", "") })}
   <nav class="side-box" aria-label="ほかのタイプ">
     <p class="side-h">ほかのタイプを比べる</p>
 ${articles.filter((a) => a.slug !== article.slug).map((a) => `    <a class="side-link" href="/hikaku/${a.slug}/">${escapeHtml(a.navLabel)}<span>›</span></a>`).join("\n")}
