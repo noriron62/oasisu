@@ -18,8 +18,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { products } from "./products.config.mjs";
-import { escapeHtml, formatUpdatedText } from "./lib/common.mjs";
+import { escapeHtml, formatUpdatedText, todayJstDateString } from "./lib/common.mjs";
 import { updates } from "./updates.config.mjs";
+import { computePriceDrops, priceDropUpdateItems, renderRecentDropsBox } from "./lib/price-drops.mjs";
 import {
   SITE_NAME,
   TYPE_ORDER,
@@ -518,14 +519,16 @@ function renderUpdates() {
   const auto = products
     .filter((p) => p.addedOn)
     .map((p) => ({ date: p.addedOn, text: `${p.shortName || p.siteName}の最安値比較を追加しました`, href: `/${p.slug}/` }));
-  const list = [...auto, ...updates]
+  // 値下がり(直近14日・同じ日は1行にまとめる)は、日付が同じなら他のお知らせより後ろに並べる
+  const drops = priceDropUpdateItems(computePriceDrops({ products, root: ROOT, today: todayJstDateString() }));
+  const list = [...auto, ...updates, ...drops]
     .map((u, i) => ({ ...u, i }))
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.i - b.i))
     .slice(0, 5);
   return `<ul class="updates">\n${list
     .map((u) => {
       const [y, m, d] = u.date.split("-");
-      const text = u.href ? `<a href="${u.href}">${escapeHtml(u.text)}</a>` : escapeHtml(u.text);
+      const text = u.html ? u.html : u.href ? `<a href="${u.href}">${escapeHtml(u.text)}</a>` : escapeHtml(u.text);
       return `<li><time datetime="${u.date}">${y}.${m}.${d}</time><span>${text}</span></li>`;
     })
     .join("\n")}\n</ul>`;
@@ -546,6 +549,7 @@ function renderSidebar(rows) {
 <p class="side-h">商品をさがす</p>
 <div><input type="search" id="site-search" placeholder="例:メダリスト、乱視" aria-label="商品名でさがす" /></div>
 </div>
+${renderRecentDropsBox({ drops: computePriceDrops({ products, root: ROOT, today: todayJstDateString() }) })}
 <nav class="side-box" aria-label="タイプ別">
 <p class="side-h">タイプ別に比べる</p>
 ${typeLinks}

@@ -22,6 +22,8 @@ import {
   TYPE_COLORS,
 } from "./lib/layout.mjs";
 import { renderAdvisor } from "./lib/advisor.mjs";
+import { computePriceDrops, renderRecentDropsBox } from "./lib/price-drops.mjs";
+import { todayJstDateString } from "./lib/common.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const ROOT = path.resolve(path.dirname(__filename), "..");
@@ -116,6 +118,7 @@ function renderSidebar() {
 <a class="side-link" href="#s-fit">数字より大事なこと<span>›</span></a>
 <a class="side-link" href="#s-steps">選ぶ手順<span>›</span></a>
 </nav>
+${renderRecentDropsBox({ drops: computePriceDrops({ products, root: ROOT, today: todayJstDateString() }) })}
 <nav class="side-box" aria-label="タイプ別">
 <p class="side-h">タイプ別に比べる</p>
 ${typeLinks}

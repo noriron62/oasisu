@@ -92,6 +92,8 @@ ${article ? `<a class="side-more" href="/hikaku/${article.slug}/">${type}${other
 </nav>`;
 }
 
+import { computePriceDrops, renderRecentDropsBox } from "./price-drops.mjs";
+
 export function renderProductPage(ctx) {
   const {
     product,
@@ -225,6 +227,7 @@ export function renderProductPage(ctx) {
     REVIEW_LINKS: renderReviewLinks(overallBestUnitResult?.rakutenRanking[0], overallBestUnitResult?.yahooRanking[0]),
     SIDE_TOC: toc,
     SIDE_SAME_TYPE: renderSameTypeBox({ product, products, root }),
+    SIDE_DROPS: renderRecentDropsBox({ drops: computePriceDrops({ products, root, today: todayJstDateString() }), currentProduct: product }),
     SIDE_EXPERIENCE: experienceBox,
     SIDE_NOTE: renderTrustSection({ brandKey: product.brandKey }),
   });
