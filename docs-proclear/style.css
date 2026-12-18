@@ -1367,6 +1367,13 @@ body.site { background: #fff; margin: 0; color: var(--ink); font-family: "Noto S
 .side-box a.side-link:hover { background: var(--sky); }
 .side-box a.side-link .p { color: var(--orange); white-space: nowrap; }
 .side-box a.side-more { display: block; padding: 11px 14px; border-top: 1px solid var(--line); background: var(--sky); font-size: 13px; font-weight: 700; text-decoration: none; }
+.side-drops .side-h { background: #C2410C; }
+.side-drop > span:first-child { display: flex; flex-direction: column; gap: 1px; }
+.side-drop-date { font-size: 11px; color: #4A6378; font-weight: 400; }
+.side-drop .p { color: #C2410C; font-weight: 700; white-space: nowrap; }
+.side-drop.is-mine { background: #FFF4EC; }
+.side-drop-empty { margin: 0; padding: 12px 14px; font-size: 13px; color: #4A6378; }
+.side-drop-note { margin: 0; padding: 6px 14px 10px; font-size: 11px; color: #4A6378; }
 .side-exp { border: 2px solid var(--orange); border-radius: 6px; overflow: hidden; }
 .side-exp .side-h { background: var(--orange); }
 .side-exp div { padding: 14px; font-size: 13px; line-height: 1.8; }
