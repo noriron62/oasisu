@@ -227,7 +227,7 @@ export function renderProductPage(ctx) {
     REVIEW_LINKS: renderReviewLinks(overallBestUnitResult?.rakutenRanking[0], overallBestUnitResult?.yahooRanking[0]),
     SIDE_TOC: toc,
     SIDE_SAME_TYPE: renderSameTypeBox({ product, products, root }),
-    SIDE_DROPS: renderRecentDropsBox({ drops: computePriceDrops({ products, root, today: todayJstDateString() }), currentProduct: product }),
+    SIDE_DROPS: renderRecentDropsBox({ drops: computePriceDrops({ products, root, today: todayJstDateString() }), currentProduct: product, type: typeLabelOf(product) }),
     SIDE_EXPERIENCE: experienceBox,
     SIDE_NOTE: renderTrustSection({ brandKey: product.brandKey }),
   });

@@ -12,6 +12,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { escapeHtml } from "./common.mjs";
+import { typeLabelOf } from "./layout.mjs";
 
 const BIG_DROP_YEN = 3;
 const LOW_WINDOW_DAYS = 30;
@@ -93,7 +94,9 @@ export function priceDropUpdateItems(drops) {
  * 右の欄の「最近の値下がり(直近14日)」。
  * currentProduct を渡すと、その商品の値下がりを先に出す。
  */
-export function renderRecentDropsBox({ drops, currentProduct = null, limit = 4 }) {
+export function renderRecentDropsBox({ drops, currentProduct = null, type = null, limit = 4 }) {
+  // type(近視用・乱視用・遠近両用)を渡すと、そのタイプの商品だけに絞る
+  if (type) drops = drops.filter((d) => typeLabelOf(d.product) === type);
   const mine = currentProduct ? drops.filter((d) => d.product.id === currentProduct.id) : [];
   const others = drops.filter((d) => !currentProduct || d.product.id !== currentProduct.id);
   const list = [...mine, ...others].slice(0, limit);
@@ -106,7 +109,7 @@ export function renderRecentDropsBox({ drops, currentProduct = null, limit = 4 }
         .join("\n")
     : `<p class="side-drop-empty">直近14日に、目立った値下がりはありません。</p>`;
   return `<nav class="side-box side-drops" aria-label="最近の値下がり">
-<p class="side-h">最近の値下がり(直近14日)</p>
+<p class="side-h">${type ? type + "の" : ""}最近の値下がり(直近14日)</p>
 ${body}
 <p class="side-drop-note">1枚あたりの最安値です。</p>
 </nav>`;
