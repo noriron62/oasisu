@@ -222,12 +222,14 @@ async function buildOneProduct(product, template) {
   const rakutenItems = applyCommonFilters(
     rakutenRawItems
       .filter((i) => product.isCorrectProduct(i.itemName))
-      .map((i) => normalizeRakutenItem(i, { affiliateId: RAKUTEN_AFFILIATE_ID, moshimo: MOSHIMO }))
+      .map((i) => normalizeRakutenItem(i, { affiliateId: RAKUTEN_AFFILIATE_ID, moshimo: MOSHIMO })),
+    { allowRx: !!product.allowRxListings }
   );
   const yahooItems = applyCommonFilters(
     yahooRawItems
       .filter((i) => product.isCorrectProduct(i.name))
-      .map((i) => normalizeYahooItem(i, { valuecommerce: VALUECOMMERCE }))
+      .map((i) => normalizeYahooItem(i, { valuecommerce: VALUECOMMERCE })),
+    { allowRx: !!product.allowRxListings }
   );
 
   // 診断用ログ：ブランド判定・処方箋フィルタ後、比較単位への振り分け前の

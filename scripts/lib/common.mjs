@@ -563,14 +563,16 @@ function toYahooAffiliateUrl(itemUrl, valuecommerce) {
 }
 
 /** 共通フィルタ（処方箋あり・Rxコード）を適用する */
-export function applyCommonFilters(items) {
+export function applyCommonFilters(items, { allowRx = false } = {}) {
+  // allowRx: 処方箋が必要な商品も外さない(ほぼ全ショップで処方箋が必要な商品用。商品設定の allowRxListings)
   return items.filter(
     (item) =>
-      isPrescriptionFree(item.name) &&
-      isPrescriptionFree(item.caption) &&
-      isPrescriptionFree(item.catchcopy) &&
-      !hasRxCode(item.itemCode) &&
-      !hasRxCode(item.reviewUrl) &&
+      (allowRx ||
+        (isPrescriptionFree(item.name) &&
+          isPrescriptionFree(item.caption) &&
+          isPrescriptionFree(item.catchcopy) &&
+          !hasRxCode(item.itemCode) &&
+          !hasRxCode(item.reviewUrl))) &&
       !isAmbiguousMultiBoxListing(item.name) &&
       !isClearanceListing(item.name) &&
       !hasSeparateShipping(item.name) &&
