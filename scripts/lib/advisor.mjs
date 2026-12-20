@@ -28,7 +28,7 @@ export function advisorData(products, root) {
 export function renderAdvisor(products, root) {
   const json = JSON.stringify(advisorData(products, root)).replace(/</g, "\\u003c");
   return `
-<button type="button" class="to-top" id="to-top" aria-label="ページの先頭へ戻る" hidden>↑</button>
+<button type="button" class="to-top" id="to-top" aria-label="ページの先頭へ戻る" hidden><svg class="to-top-ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23" fill="none" stroke="#E3ECF5" stroke-width="3"/><circle id="to-top-bar" cx="26" cy="26" r="23" fill="none" stroke="#1A63AD" stroke-width="3" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="144.5" transform="rotate(-90 26 26)"/></svg><svg class="to-top-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="#1A63AD" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <button type="button" class="adv-fab" id="adv-open" aria-haspopup="dialog"><span class="adv-fab-ico">?</span>レンズ選びを相談</button>
 <div class="adv-panel" id="adv-panel" role="dialog" aria-label="レンズ選びの相談" hidden>
   <div class="adv-head"><span class="adv-ava">最</span><div><p class="adv-title">レンズ選びの相談</p><p class="adv-sub">タップで答えるだけ・登録不要</p></div><button type="button" class="adv-x" id="adv-close" aria-label="閉じる">×</button></div>
@@ -205,7 +205,16 @@ export function renderAdvisor(products, root) {
 (function () {
   var b = document.getElementById("to-top");
   if (!b) return;
-  function onScroll() { b.hidden = window.scrollY < 600; }
+  var bar = document.getElementById("to-top-bar");
+  var C = 144.5;
+  function onScroll() {
+    var y = window.scrollY;
+    b.hidden = y < 600;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var r = max > 0 ? Math.min(1, y / max) : 1;
+    if (bar) bar.setAttribute("stroke-dashoffset", String(C * (1 - r)));
+  }
+  window.addEventListener("resize", onScroll);
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
   b.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
