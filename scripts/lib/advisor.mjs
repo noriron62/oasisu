@@ -28,6 +28,7 @@ export function advisorData(products, root) {
 export function renderAdvisor(products, root) {
   const json = JSON.stringify(advisorData(products, root)).replace(/</g, "\\u003c");
   return `
+<button type="button" class="to-top" id="to-top" aria-label="ページの先頭へ戻る" hidden>↑</button>
 <button type="button" class="adv-fab" id="adv-open" aria-haspopup="dialog"><span class="adv-fab-ico">?</span>レンズ選びを相談</button>
 <div class="adv-panel" id="adv-panel" role="dialog" aria-label="レンズ選びの相談" hidden>
   <div class="adv-head"><span class="adv-ava">最</span><div><p class="adv-title">レンズ選びの相談</p><p class="adv-sub">タップで答えるだけ・登録不要</p></div><button type="button" class="adv-x" id="adv-close" aria-label="閉じる">×</button></div>
@@ -198,6 +199,16 @@ export function renderAdvisor(products, root) {
   document.getElementById("adv-open").onclick = open;
   document.querySelectorAll("[data-adv-open]").forEach(function (el) { el.addEventListener("click", open); });
   document.getElementById("adv-close").onclick = function () { panel.hidden = true; };
+})();
+</script>
+<script>
+(function () {
+  var b = document.getElementById("to-top");
+  if (!b) return;
+  function onScroll() { b.hidden = window.scrollY < 600; }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  b.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
 })();
 </script>`;
 }

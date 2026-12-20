@@ -1553,6 +1553,10 @@ body.site { background: #fff; margin: 0; color: var(--ink); font-family: "Noto S
 @media (max-width: 760px) { .t-guide { flex-direction: column; align-items: stretch; margin-top: -10px; } .t-guide .btn-blue { display: block; text-align: center; } }
 
 /* レンズ選びの相談 */
+.to-top { position: fixed; right: 22px; bottom: 78px; z-index: 59; width: 46px; height: 46px; border: 0; border-radius: 50%; background: #1A63AD; color: #fff; font: 700 22px/1 "Noto Sans JP", sans-serif; box-shadow: 0 4px 12px rgba(0,0,0,.2); cursor: pointer; opacity: .92; }
+.to-top:hover { opacity: 1; }
+.to-top[hidden] { display: none; }
+@media (max-width: 760px) { .to-top { right: 14px; bottom: 66px; width: 42px; height: 42px; font-size: 20px; } }
 .adv-fab { position: fixed; right: 18px; bottom: 18px; z-index: 60; display: flex; align-items: center; gap: 8px; padding: 12px 18px 12px 12px; border: 0; border-radius: 999px; background: #C2410C; color: #fff; font: 700 14px/1 "Noto Sans JP", sans-serif; box-shadow: 0 6px 18px rgba(0,0,0,.22); cursor: pointer; }
 .adv-fab-ico { width: 26px; height: 26px; border-radius: 50%; background: #fff; color: #C2410C; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; }
 .adv-panel { position: fixed; right: 18px; bottom: 18px; z-index: 61; width: 370px; max-width: calc(100vw - 24px); height: 600px; max-height: calc(100vh - 36px); display: flex; flex-direction: column; background: #fff; border-radius: 14px; box-shadow: 0 12px 40px rgba(10,40,80,.3); overflow: hidden; font-family: "Noto Sans JP", sans-serif; }
