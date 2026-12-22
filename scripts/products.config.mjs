@@ -4062,6 +4062,212 @@ export const products = [
   },
 
   // ------------------------------------------------------------------
+  // デイリーズ トータルワン マルチフォーカル(遠近両用)
+  // ------------------------------------------------------------------
+  {
+    id: "dailies-total-one-mf-saiyasu",
+    addedOn: "2026-12-22",
+    slug: "dailies-total-one-mf-saiyasu",
+    outputDir: "docs-dailies-total-one-mf",
+    siteName: "デイリーズトータルワン マルチフォーカル最安値通販価格情報",
+    theme: { accent: "#6B4F8A", gold: "#B8892B" },
+    historyUnitKey: "box6",
+    searchKeyword: "デイリーズトータルワン マルチフォーカル",
+    metaDescription:
+      "デイリーズ トータルワン マルチフォーカル(遠近両用)の楽天市場・Yahoo!ショッピングの価格を毎日調べ、1箱・2箱・4箱・6箱の最安値を1枚あたりで比較。処方箋なしで買えるショップの価格も載せています。",
+    subtitle:
+      "「6箱」「4箱」「2箱」「1箱」それぞれの単位を基準に、楽天市場・Yahoo!ショッピングの価格を毎日チェックし、それぞれのショップ別最安値を掲載しています。",
+    productSchemaName: "デイリーズ トータルワン マルチフォーカル 30枚入り",
+    brandName: "Alcon",
+    brand: "アルコン",
+    brandKey: "alcon",
+    // 素材・含水率・酸素透過率は近視用のデイリーズトータルワンと同じ(販売店・メーカー資料で2026-12-22確認)
+    specs: {
+      material: "delefilcon A(シリコーンハイドロゲル)",
+      water: 33,
+      dk: 156,
+      uv: false,
+      origin: "海外",
+      type: "遠近両用",
+    },
+    shortName: "デイリーズトータルワン マルチフォーカル",
+    rankingTopN: 3,
+
+    // 「処方箋不要」を明言している専門ショップ
+    rxFreeShops: {
+      quantities: [1, 2, 4, 6],
+      shops: [
+        {
+          name: "レンズモード",
+          // 送料: 300円×箱数（最低1,000円）
+          shippingFor: (boxes) => Math.max(300 * boxes, 1000),
+          // JavaScriptで価格を表示する作りのため自動取得ができない。
+          // 商品価格は固定値（staticPrice、2026-12-22確認）で運用し、運営者が定期的に更新する。6箱セットはなし
+          pages: {
+            1: {
+              staticPrice: 5380,
+              affiliateUrl:
+                "https://px.a8.net/svt/ejp?a8mat=25PI8T+9SI0AA+76W+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.lensmode.com%2Fgoods%2Findex%2Fgc%2FC1T6%2F",
+            },
+            2: {
+              staticPrice: 10756,
+              affiliateUrl:
+                "https://px.a8.net/svt/ejp?a8mat=25PI8T+9SI0AA+76W+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.lensmode.com%2Fgoods%2Findex%2Fgc%2FC1T6%212%2F",
+            },
+            4: {
+              staticPrice: 21500,
+              affiliateUrl:
+                "https://px.a8.net/svt/ejp?a8mat=25PI8T+9SI0AA+76W+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.lensmode.com%2Fgoods%2Findex%2Fgc%2FC1T6%214%2F",
+            },
+          },
+        },
+        {
+          name: "レンズラボ",
+          // 送料: 全国一律700円
+          shippingFor: () => 700,
+          pages: {
+            1: {
+              scrapeUrl: "https://www.lens-labo.com/item/detail?itemcd=L0096-1",
+              affiliateUrl:
+                "https://px.a8.net/svt/ejp?a8mat=2ZH1FY+BRCL9U+3SZ4+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.lens-labo.com%2Fitem%2Fdetail%3Fitemcd%3DL0096-1",
+            },
+            2: {
+              scrapeUrl: "https://www.lens-labo.com/item/detail?itemcd=L0096-2",
+              affiliateUrl:
+                "https://px.a8.net/svt/ejp?a8mat=2ZH1FY+BRCL9U+3SZ4+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.lens-labo.com%2Fitem%2Fdetail%3Fitemcd%3DL0096-2",
+            },
+            4: {
+              scrapeUrl: "https://www.lens-labo.com/item/detail?itemcd=L0096-4",
+              affiliateUrl:
+                "https://px.a8.net/svt/ejp?a8mat=2ZH1FY+BRCL9U+3SZ4+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.lens-labo.com%2Fitem%2Fdetail%3Fitemcd%3DL0096-4",
+            },
+            6: {
+              scrapeUrl: "https://www.lens-labo.com/item/detail?itemcd=L0096-6",
+              affiliateUrl:
+                "https://px.a8.net/svt/ejp?a8mat=2ZH1FY+BRCL9U+3SZ4+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.lens-labo.com%2Fitem%2Fdetail%3Fitemcd%3DL0096-6",
+            },
+          },
+        },
+      ],
+    },
+
+    /** 商品名が「デイリーズトータルワン マルチフォーカル(遠近両用)」であることを確認する */
+    isCorrectProduct(name) {
+      if (!name) return false;
+      const n = name.replace(/\s/g, "");
+      if (/(乱視|トーリック|toric)/i.test(n)) return false;
+      if (!/デイリーズ|dailies/i.test(n)) return false;
+      if (!/(トータルワン|トータル1|トータル１|total1|totalone)/i.test(n)) return false;
+      return /(マルチフォーカル|遠近両用|multifocal)/i.test(n);
+    },
+
+    compare: {
+      ids: ["moist-multifocal-saiyasu", "proclear-multifocal-saiyasu", "biotrue-oneday-multifocal-saiyasu"],
+      points: [
+        { title: "遠近両用の中で酸素透過率がいちばん高い", html: "<p>トータルワン マルチフォーカルは、近視用のデイリーズトータルワンと同じシリコーンハイドロゲル素材(delefilcon A)で、酸素透過率(Dk/t)は156です。当サイトで比べている遠近両用ワンデーの中では、ほかの商品(40前後)を大きく上回ります。長い時間つける日が多い方には、まず候補になるレンズです。</p>" },
+        { title: "手元から遠くまで、なめらかに度数が変わる設計", html: "<p>レンズの中心に手元用、外側に遠く用の度数を配置し、そのあいだをなめらかにつなぐ設計です。加入度数(手元を見るために足す度数)は、LO・MED・HIの3種類から選びます。どの加入度数が合うかは目の状態によって違うので、眼科でお試しのレンズをつけて確かめてください。</p>" },
+        { title: "UVカットはなし、値段は高め", html: "<p>比べた4商品のうち、UVカットが付いていないのはトータルワン マルチフォーカルだけです。また、1枚あたりの値段はほかの遠近両用より高くなりやすいので、上の表で今日の差を確かめてください。</p>" },
+      ],
+    },
+
+    units: [
+      {
+        key: "box6",
+        label: "6箱(180枚)",
+        totalLenses: 180,
+        heroLabel: "本日の総合最安値（1枚あたり）",
+        heroName: "デイリーズトータルワン マルチフォーカル 6箱(180枚)",
+        priceHint: { min: 17000, max: 32000 },
+        hintedKeywords: ["デイリーズトータルワン マルチフォーカル", "デイリーズ トータル1 遠近両用"],
+        introHtml: "",
+        matches(name) {
+          return isBoxCount(name, 6) || /180枚/.test(name.replace(/\s/g, ""));
+        },
+      },
+      {
+        key: "box4",
+        label: "4箱(120枚)",
+        totalLenses: 120,
+        heroLabel: "本日の総合最安値（1枚あたり）",
+        heroName: "デイリーズトータルワン マルチフォーカル 4箱(120枚)",
+        priceHint: { min: 11500, max: 21500 },
+        hintedKeywords: ["デイリーズトータルワン マルチフォーカル", "デイリーズ トータル1 遠近両用"],
+        introHtml: "",
+        matches(name) {
+          return isBoxCount(name, 4) || /120枚/.test(name.replace(/\s/g, ""));
+        },
+      },
+      {
+        key: "box2",
+        label: "2箱(60枚)",
+        totalLenses: 60,
+        heroLabel: "本日の総合最安値（1枚あたり）",
+        heroName: "デイリーズトータルワン マルチフォーカル 2箱(60枚)",
+        priceHint: { min: 5800, max: 11000 },
+        hintedKeywords: ["デイリーズトータルワン マルチフォーカル", "デイリーズ トータル1 遠近両用"],
+        introHtml: "",
+        matches(name) {
+          return isBoxCount(name, 2) || /60枚/.test(name.replace(/\s/g, ""));
+        },
+      },
+      {
+        key: "box1",
+        label: "1箱(30枚)",
+        totalLenses: 30,
+        heroLabel: "本日の総合最安値（1枚あたり）",
+        heroName: "デイリーズトータルワン マルチフォーカル 1箱(30枚)",
+        priceHint: { min: 2900, max: 5600 },
+        hintedKeywords: ["デイリーズトータルワン マルチフォーカル", "デイリーズ トータル1 遠近両用"],
+        introHtml: "",
+        matches(name) {
+          if (!name) return false;
+          const n = stripShippingPromoText(name.replace(/\s/g, ""));
+          if (/(2箱|3箱|4箱|5箱|6箱|60枚|90枚|120枚|180枚)/.test(n)) return false;
+          return true;
+        },
+      },
+    ],
+
+    productIntroHtml: `    <h2 class="section-heading">6箱(180枚)あたりの価格を中心に比べています</h2>
+    <p>
+      デイリーズ トータルワン マルチフォーカルは1箱30枚入りで、まとめて買うほど1枚あたりが安くなりやすい商品です。
+      当サイトでは、<strong>6箱(180枚)</strong>を中心に、4箱・2箱・1箱でも楽天市場・Yahoo!ショッピングの価格を比べています。
+    </p>
+    <p class="note">
+      ※ ショップによっては、購入時に処方箋の提出を求められます。購入前に各ショップの商品ページでご確認ください。
+      処方箋なしで買いたい方向けに、処方箋不要のショップの価格も載せています。
+      コンタクトレンズは高度管理医療機器です。購入前に眼科で検査を受け、定期的に検診を受けてください。
+    </p>`,
+
+    productInfoHeading: "デイリーズトータルワン マルチフォーカルとは",
+    productInfoHtml: `        <p>
+          デイリーズ トータルワン マルチフォーカルは、日本アルコンの1日使い捨ての遠近両用コンタクトレンズです。
+          日本では2017年7月に発売されました。近視用のデイリーズトータルワンと同じ素材を使い、
+          1枚のレンズで手元から遠くまでを見られるように作られています。
+        </p>
+        <h3>水分三層構造</h3>
+        <p>
+          レンズの芯の部分は含水率33%のシリコーンハイドロゲル素材で、酸素をよく通します(酸素透過率156)。
+          一方、表面に近づくほど水分が多くなる作りで、目に触れる面はやわらかく、ゴロゴロしにくいように設計されています。
+        </p>
+        <h3>手元から遠くまでの見え方</h3>
+        <p>
+          レンズの中心から外側に向かって、手元用・中間・遠く用の度数がなめらかに変わる設計です。
+          加入度数はLO・MED・HIの3種類があります。
+        </p>
+        <h3>こんな方に向いています</h3>
+        <ul>
+          <li>手元が見えにくくなってきて、遠近両用のワンデーを探している方</li>
+          <li>長い時間つける日が多く、酸素を通しやすいレンズを選びたい方</li>
+          <li>近視用のデイリーズトータルワンを使っていて、遠近両用に変えたい方</li>
+        </ul>
+        <p class="note">
+          ※ 度数・カーブなどの詳細仕様は変更される場合があります。ご購入前に、各販売店の
+          商品ページやメーカーの公式情報で最新の仕様をご確認ください。
+        </p>`,
+  },
+
+  // ------------------------------------------------------------------
   // 16. シードワンデーピュアマルチステージ 遠近両用
   // ------------------------------------------------------------------
   {
