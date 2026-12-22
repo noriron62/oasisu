@@ -22,6 +22,7 @@ on:
           - precision1-saiyasu
           - precision1-toric-saiyasu
           - dailies-total-one-saiyasu
+          - dailies-total-one-mf-saiyasu
           - seed-multistage-saiyasu
           - biotrue-oneday-saiyasu
           - biotrue-oneday-toric-saiyasu
