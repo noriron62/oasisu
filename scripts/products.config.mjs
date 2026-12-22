@@ -4071,13 +4071,13 @@ export const products = [
     outputDir: "docs-dailies-total-one-mf",
     siteName: "デイリーズトータルワン マルチフォーカル最安値通販価格情報",
     theme: { accent: "#6B4F8A", gold: "#B8892B" },
-    historyUnitKey: "box6",
+    historyUnitKey: "pack90x2", // 90枚パック2箱が1枚あたり最安になりやすいため
     searchKeyword: "デイリーズトータルワン マルチフォーカル",
     metaDescription:
-      "デイリーズ トータルワン マルチフォーカル(遠近両用)の楽天市場・Yahoo!ショッピングの価格を毎日調べ、1箱・2箱・4箱・6箱の最安値を1枚あたりで比較。処方箋なしで買えるショップの価格も載せています。",
+      "デイリーズ トータルワン マルチフォーカル(遠近両用)の楽天市場・Yahoo!ショッピングの価格を毎日調べ、90枚パック2箱・90枚パック1箱・30枚2箱・30枚1箱の最安値を1枚あたりで比較。処方箋なしで買えるショップの価格も載せています。",
     subtitle:
-      "「6箱」「4箱」「2箱」「1箱」それぞれの単位を基準に、楽天市場・Yahoo!ショッピングの価格を毎日チェックし、それぞれのショップ別最安値を掲載しています。",
-    productSchemaName: "デイリーズ トータルワン マルチフォーカル 30枚入り",
+      "「90枚パック2箱」「90枚パック1箱」「30枚2箱」「30枚1箱」それぞれの単位を基準に、楽天市場・Yahoo!ショッピングの価格を毎日チェックし、それぞれのショップ別最安値を掲載しています。",
+    productSchemaName: "デイリーズ トータルワン マルチフォーカル 90枚パック×2箱セット（180枚）",
     brandName: "Alcon",
     brand: "アルコン",
     brandKey: "alcon",
@@ -4091,6 +4091,7 @@ export const products = [
       type: "遠近両用",
     },
     shortName: "デイリーズトータルワン マルチフォーカル",
+    mallRxNote: "※ 楽天市場・Yahoo!ショッピングのショップでは、購入後に処方箋の提出が必要です。",
     rankingTopN: 3,
 
     // 「処方箋不要」を明言している専門ショップ
@@ -4172,66 +4173,90 @@ export const products = [
 
     units: [
       {
-        key: "box6",
-        label: "6箱(180枚)",
+        key: "pack90x2",
+        label: "90枚パック2箱セット(180枚)",
         totalLenses: 180,
         heroLabel: "本日の総合最安値（1枚あたり）",
-        heroName: "デイリーズトータルワン マルチフォーカル 6箱(180枚)",
-        priceHint: { min: 17000, max: 32000 },
-        hintedKeywords: ["デイリーズトータルワン マルチフォーカル", "デイリーズ トータル1 遠近両用"],
+        heroName: "デイリーズトータルワン マルチフォーカル 90枚パック×2箱セット(180枚)",
+        priceHint: { min: 19000, max: 27000 },
+        hintedKeyword: "デイリーズトータルワン マルチフォーカル 90枚 2箱",
         introHtml: "",
+        /** 「90枚パックを2箱」らしきものだけを判定する */
         matches(name) {
-          return isBoxCount(name, 6) || /180枚/.test(name.replace(/\s/g, ""));
+          if (!name) return false;
+          const n = stripShippingPromoText(name.replace(/\s/g, ""));
+          if (/単品/.test(n)) return false;
+          if (/180枚/.test(n)) return true;
+          const has90 = /90枚/.test(n);
+          const has2Box =
+            /(2箱|×2箱|ｘ2箱|x2箱|2箱セット|90.{0,4}×2|90.{0,4}x2|90.{0,4}ｘ2)/i.test(n);
+          const mentions1BoxOnly = /1箱/.test(n) && !has2Box;
+          if (mentions1BoxOnly) return false;
+          return has90 && has2Box;
         },
       },
       {
-        key: "box4",
-        label: "4箱(120枚)",
-        totalLenses: 120,
+        key: "pack90x1",
+        label: "90枚パック1箱",
+        totalLenses: 90,
         heroLabel: "本日の総合最安値（1枚あたり）",
-        heroName: "デイリーズトータルワン マルチフォーカル 4箱(120枚)",
-        priceHint: { min: 11500, max: 21500 },
-        hintedKeywords: ["デイリーズトータルワン マルチフォーカル", "デイリーズ トータル1 遠近両用"],
+        heroName: "デイリーズトータルワン マルチフォーカル 90枚パック1箱",
+        priceHint: { min: 9500, max: 13500 },
+        hintedKeyword: "デイリーズトータルワン マルチフォーカル 90枚",
         introHtml: "",
+        /** 「90枚パックを1箱」らしきものだけを判定する（2箱を示す表記は除外） */
         matches(name) {
-          return isBoxCount(name, 4) || /120枚/.test(name.replace(/\s/g, ""));
+          if (!name) return false;
+          const n = stripShippingPromoText(name.replace(/\s/g, ""));
+          if (/単品/.test(n)) return false;
+          if (!/90枚/.test(n)) return false;
+          if (/180枚/.test(n)) return false;
+          if (/(2箱|3箱|4箱|5箱|6箱|×2|ｘ2|x2)/i.test(n)) return false;
+          return true;
         },
       },
       {
         key: "box2",
-        label: "2箱(60枚)",
+        label: "30枚入り2箱セット(60枚)",
         totalLenses: 60,
         heroLabel: "本日の総合最安値（1枚あたり）",
-        heroName: "デイリーズトータルワン マルチフォーカル 2箱(60枚)",
-        priceHint: { min: 5800, max: 11000 },
-        hintedKeywords: ["デイリーズトータルワン マルチフォーカル", "デイリーズ トータル1 遠近両用"],
+        heroName: "デイリーズトータルワン マルチフォーカル 30枚入り×2箱セット(60枚)",
+        priceHint: { min: 6500, max: 9500 },
+        hintedKeyword: "デイリーズトータルワン マルチフォーカル 2箱",
         introHtml: "",
+        // 90枚パック系との混同を防ぐため、「90枚」を含む商品は除外する
         matches(name) {
-          return isBoxCount(name, 2) || /60枚/.test(name.replace(/\s/g, ""));
+          if (!name) return false;
+          const n = stripShippingPromoText(name.replace(/\s/g, ""));
+          if (/単品/.test(n)) return false;
+          if (/90枚/.test(n)) return false;
+          if (/(3箱|4箱|5箱|6箱)/.test(n)) return false;
+          return isBoxCount(n, 2) || /60枚/.test(n);
         },
       },
       {
         key: "box1",
-        label: "1箱(30枚)",
+        label: "30枚入り1箱",
         totalLenses: 30,
         heroLabel: "本日の総合最安値（1枚あたり）",
-        heroName: "デイリーズトータルワン マルチフォーカル 1箱(30枚)",
-        priceHint: { min: 2900, max: 5600 },
-        hintedKeywords: ["デイリーズトータルワン マルチフォーカル", "デイリーズ トータル1 遠近両用"],
+        heroName: "デイリーズトータルワン マルチフォーカル 30枚入り1箱",
+        priceHint: { min: 3300, max: 4900 },
+        hintedKeyword: "デイリーズトータルワン マルチフォーカル",
         introHtml: "",
+        // 90枚パック系・他の箱数をはっきり示す表記がある商品は、こちらでは対象外にする
         matches(name) {
           if (!name) return false;
           const n = stripShippingPromoText(name.replace(/\s/g, ""));
-          if (/(2箱|3箱|4箱|5箱|6箱|60枚|90枚|120枚|180枚)/.test(n)) return false;
+          if (/(90枚|2箱|3箱|4箱|5箱|6箱|60枚|120枚|180枚)/.test(n)) return false;
           return true;
         },
       },
     ],
 
-    productIntroHtml: `    <h2 class="section-heading">6箱(180枚)あたりの価格を中心に比べています</h2>
+    productIntroHtml: `    <h2 class="section-heading">90枚パック2箱(180枚)の価格を中心に比べています</h2>
     <p>
-      デイリーズ トータルワン マルチフォーカルは1箱30枚入りで、まとめて買うほど1枚あたりが安くなりやすい商品です。
-      当サイトでは、<strong>6箱(180枚)</strong>を中心に、4箱・2箱・1箱でも楽天市場・Yahoo!ショッピングの価格を比べています。
+      デイリーズ トータルワン マルチフォーカルには、30枚入りと90枚パックがあります。90枚パックのほうが1枚あたりは安くなりやすい商品です。
+      当サイトでは、<strong>90枚パック2箱(180枚)</strong>を中心に、90枚パック1箱・30枚入り2箱・30枚入り1箱でも楽天市場・Yahoo!ショッピングの価格を比べています。
     </p>
     <p class="note">
       ※ ショップによっては、購入時に処方箋の提出を求められます。購入前に各ショップの商品ページでご確認ください。
