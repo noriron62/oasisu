@@ -163,11 +163,13 @@ export function renderProductPage(ctx) {
     priceHistorySectionHtml ||
     `<p style="border:1px dashed #B9D3EC;border-radius:6px;padding:20px;text-align:center;font-size:13px;color:#4A6378">価格の記録を始めたばかりです。記録が2日分以上たまると、ここに過去30日の最安値の動きをグラフで表示します。</p>`;
 
+  // 検索結果のタイトルは全商品同じ形。ページの見出し(H1)と同じ言葉で始める
+  const headTitle = product.seoTitle || `${name} 最安値【毎日更新】楽天・Yahoo!比較`;
   return renderTemplate(template, {
-    // 検索結果のタイトルは全商品同じ形。ページの見出し(H1)と同じ言葉で始める
-    HEAD_TITLE: escapeHtml(product.seoTitle || `${name} 最安値【毎日更新】楽天・Yahoo!比較`),
+    HEAD_TITLE: escapeHtml(headTitle),
     META_DESCRIPTION: escapeHtml(product.metaDescription),
-    PAGE_TITLE: escapeHtml(product.siteName),
+    // og:titleもtitleと同じにする(違うとGoogleが古い「〜最安値価格情報」をタイトルに使ってしまうため)
+    PAGE_TITLE: escapeHtml(headTitle),
     CANONICAL_URL: escapeHtml(canonicalUrl),
     SEARCH_CONSOLE_VERIFICATION: product.searchConsoleVerification || "",
     HEAD_ASSETS: renderHeadAssets("style.css"),
