@@ -1434,6 +1434,237 @@ export const products = [
   },
 
   // ------------------------------------------------------------------
+  // マイデイ トーリック(乱視用・クーパービジョン)
+  // ------------------------------------------------------------------
+  {
+    id: "myday-toric-saiyasu",
+    // 「本日の最安値」欄に添える短い注意書き
+    mallRxNote: "※ 楽天市場・Yahoo!ショッピングのショップでは、購入後に処方箋の提出が必要です。",
+    addedOn: "2027-01-02",
+    slug: "myday-toric-saiyasu",
+    outputDir: "docs-myday-toric",
+    siteName: "マイデイ トーリック最安値通販価格情報",
+    theme: { accent: "#2F7A6A", gold: "#E3A72F" },
+    historyUnitKey: "box6",
+    searchKeyword: "マイデイ トーリック",
+    metaDescription:
+      "クーパービジョンの乱視用ワンデー、マイデイ トーリックの楽天市場・Yahoo!ショッピングの価格を毎日調べ、6箱・4箱・2箱・1箱の最安値を1枚あたりで比較。処方箋なしで買えるショップの価格も載せています。",
+    subtitle:
+      "「6箱」「4箱」「2箱」「1箱」それぞれの単位を基準に、楽天市場・Yahoo!ショッピングの価格を毎日チェックし、それぞれのショップ別最安値を掲載しています。",
+    productSchemaName: "マイデイ トーリック 6箱セット（180枚）",
+    brandName: "MyDay",
+    brand: "クーパービジョン",
+    brandKey: "coopervision",
+    // クーパービジョン公式(海外)の製品ページ・販売店の表示で2027-01-02に確認
+    specs: {
+      material: "stenfilcon A(シリコーンハイドロゲル)",
+      water: 54,
+      dk: 80,
+      uv: true,
+      origin: "海外",
+      type: "乱視用",
+    },
+    shortName: "マイデイ トーリック",
+    rankingTopN: 3,
+
+    // 「処方箋不要」を明言している専門ショップ
+    rxFreeShops: {
+      quantities: [1, 2, 4, 6],
+      shops: [
+        {
+          name: "レンズモード",
+          // 送料: 300円×箱数（最低1,000円）
+          shippingFor: (boxes) => Math.max(300 * boxes, 1000),
+          // JavaScriptで価格を表示する作りのため自動取得ができない。
+          // セット割引はなく、1箱4,380円×箱数(2027-01-02確認)。受注発注のため届くまで1.5〜3か月かかる。
+          // 運営者が定期的に(目安2週間ごと)手動で最新価格に更新する。
+          pages: {
+            1: {
+              staticPrice: 4380,
+              affiliateUrl:
+                "https://px.a8.net/svt/ejp?a8mat=25PI8T+9SI0AA+76W+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.lensmode.com%2Fgoods%2Findex%2Fgc%2FCM1T%2F",
+            },
+            2: {
+              staticPrice: 8760,
+              affiliateUrl:
+                "https://px.a8.net/svt/ejp?a8mat=25PI8T+9SI0AA+76W+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.lensmode.com%2Fgoods%2Findex%2Fgc%2FCM1T%2F",
+            },
+            4: {
+              staticPrice: 17520,
+              affiliateUrl:
+                "https://px.a8.net/svt/ejp?a8mat=25PI8T+9SI0AA+76W+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.lensmode.com%2Fgoods%2Findex%2Fgc%2FCM1T%2F",
+            },
+            6: {
+              staticPrice: 26280,
+              affiliateUrl:
+                "https://px.a8.net/svt/ejp?a8mat=25PI8T+9SI0AA+76W+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.lensmode.com%2Fgoods%2Findex%2Fgc%2FCM1T%2F",
+            },
+          },
+        },
+        {
+          name: "レンズラボ",
+          // 送料: 全国一律700円
+          shippingFor: () => 700,
+          pages: {
+            1: {
+              scrapeUrl: "https://www.lens-labo.com/item/detail?itemcd=L0195-1",
+              affiliateUrl:
+                "https://px.a8.net/svt/ejp?a8mat=2ZH1FY+BRCL9U+3SZ4+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.lens-labo.com%2Fitem%2Fdetail%3Fitemcd%3DL0195-1",
+            },
+            2: {
+              scrapeUrl: "https://www.lens-labo.com/item/detail?itemcd=L0195-2",
+              affiliateUrl:
+                "https://px.a8.net/svt/ejp?a8mat=2ZH1FY+BRCL9U+3SZ4+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.lens-labo.com%2Fitem%2Fdetail%3Fitemcd%3DL0195-2",
+            },
+            4: {
+              scrapeUrl: "https://www.lens-labo.com/item/detail?itemcd=L0195-4",
+              affiliateUrl:
+                "https://px.a8.net/svt/ejp?a8mat=2ZH1FY+BRCL9U+3SZ4+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.lens-labo.com%2Fitem%2Fdetail%3Fitemcd%3DL0195-4",
+            },
+            6: {
+              scrapeUrl: "https://www.lens-labo.com/item/detail?itemcd=L0195-6",
+              affiliateUrl:
+                "https://px.a8.net/svt/ejp?a8mat=2ZH1FY+BRCL9U+3SZ4+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.lens-labo.com%2Fitem%2Fdetail%3Fitemcd%3DL0195-6",
+            },
+          },
+        },
+      ],
+    },
+
+    /** 商品名が「マイデイ トーリック」(乱視用)であることを確認する */
+    isCorrectProduct(name) {
+      if (!name) return false;
+      const n = name.replace(/\s/g, "");
+      if (/(マルチフォーカル|遠近)/.test(n)) return false;
+      if (!/(マイデイ|マイデー|myday)/i.test(n)) return false;
+      return /(トーリック|toric|乱視)/i.test(n);
+    },
+
+    compare: {
+      ids: ["precision1-toric-saiyasu", "oasys-ranshi-saiyasu", "moist-ranshi-saiyasu"],
+      points: [
+        { title: "シリコーンハイドロゲルの乱視用で、含水率は54%", html: "<p>マイデイ トーリックは、近視用のマイデイと同じシリコーンハイドロゲル素材(stenfilcon A)の乱視用ワンデーです。同じ素材のオアシス乱視用(38%)やプレシジョンワン乱視用(51%)より含水率が高めです。</p>" },
+        { title: "酸素透過率は80", html: "<p>酸素透過率(Dk/t)は80で、近視用のマイデイ(100)より低くなっています。乱視用は、向きを安定させるためにレンズの厚みが場所によって違うためです。比べた中ではオアシス乱視用(121)とプレシジョンワン乱視用(100)のほうが高く、モイスト乱視用(33.3)よりはずっと高い数値です。UVカットは4商品すべてにあります。</p>" },
+        { title: "処方箋の扱いに注意", html: "<p>クーパービジョンの販売方針により、楽天市場やYahoo!ショッピングのショップでは、購入後に処方箋(処方内容がわかるもの)の提出を求められるのが一般的です。処方箋を用意できない方は、このページの「処方箋なしで買えるショップ」もあわせて見てください。乱視用は乱視の度数と軸(角度)の指定も必要なので、どちらの場合も眼科で検査を受けてから購入してください。</p>" },
+      ],
+    },
+
+    units: [
+      {
+        key: "box6",
+        label: "6箱(180枚)",
+        totalLenses: 180,
+        heroLabel: "本日の総合最安値（1枚あたり）",
+        heroName: "マイデイ トーリック 6箱セット(180枚)",
+        priceHint: { min: 14000, max: 24000 },
+        hintedKeywords: ["マイデイ トーリック", "マイデイトーリック"],
+        introHtml: "",
+        matches(name) {
+          if (!name) return false;
+          const n = stripShippingPromoText(name.replace(/\s/g, ""));
+          if (/90枚/.test(n)) return false;
+          return isBoxCount(n, 6) || /180枚/.test(n);
+        },
+      },
+      {
+        key: "box4",
+        label: "4箱(120枚)",
+        totalLenses: 120,
+        heroLabel: "本日の総合最安値（1枚あたり）",
+        heroName: "マイデイ トーリック 4箱セット(120枚)",
+        priceHint: { min: 9500, max: 16000 },
+        hintedKeywords: ["マイデイ トーリック", "マイデイトーリック"],
+        introHtml: "",
+        matches(name) {
+          if (!name) return false;
+          const n = stripShippingPromoText(name.replace(/\s/g, ""));
+          if (/90枚/.test(n)) return false;
+          return isBoxCount(n, 4) || /120枚/.test(n);
+        },
+      },
+      {
+        key: "box2",
+        label: "2箱(60枚)",
+        totalLenses: 60,
+        heroLabel: "本日の総合最安値（1枚あたり）",
+        heroName: "マイデイ トーリック 2箱セット(60枚)",
+        priceHint: { min: 4800, max: 8000 },
+        hintedKeywords: ["マイデイ トーリック", "マイデイトーリック"],
+        introHtml: "",
+        matches(name) {
+          if (!name) return false;
+          const n = stripShippingPromoText(name.replace(/\s/g, ""));
+          if (/90枚/.test(n)) return false;
+          return isBoxCount(n, 2) || /60枚/.test(n);
+        },
+      },
+      {
+        key: "box1",
+        label: "1箱(30枚)",
+        totalLenses: 30,
+        heroLabel: "本日の総合最安値（1枚あたり）",
+        heroName: "マイデイ トーリック 1箱(30枚)",
+        priceHint: { min: 2400, max: 4000 },
+        hintedKeywords: ["マイデイ トーリック", "マイデイトーリック"],
+        introHtml: "",
+        // 他の箱数・90枚パックをはっきり示す表記がある商品は、こちらでは対象外にする
+        matches(name) {
+          if (!name) return false;
+          const n = stripShippingPromoText(name.replace(/\s/g, ""));
+          if (/(2箱|3箱|4箱|5箱|6箱|8箱|12箱|60枚|90枚|120枚|180枚)/.test(n)) return false;
+          return true;
+        },
+      },
+    ],
+
+    productIntroHtml: `    <h2 class="section-heading">6箱(180枚)あたりの価格を中心に比べています</h2>
+    <p>
+      マイデイ トーリックは1箱30枚入りで、まとめて買うほど1枚あたりが安くなりやすい商品です。
+      当サイトでは、<strong>6箱(180枚)</strong>を中心に、4箱・2箱・1箱でも楽天市場・Yahoo!ショッピングの価格を比べています。
+    </p>
+    <p>
+      マイデイ トーリックは、クーパービジョンの販売方針により、<strong>楽天市場・Yahoo!ショッピングのショップでは、
+      購入後に処方箋(処方内容がわかるもの)の提出を求められるのが一般的</strong>です。このページの楽天・Yahoo!の価格は、
+      処方箋を用意できる方向けの参考価格としてご覧ください。処方箋なしで買いたい方は、
+      下の「処方箋なしで買えるショップ」をご覧ください。
+    </p>
+    <p class="note">
+      ※ コンタクトレンズは高度管理医療機器です。処方箋の有無にかかわらず、購入前に眼科で検査を受け、
+      定期的に検診を受けてください。
+    </p>`,
+
+    productInfoHeading: "マイデイ トーリックとは",
+    productInfoHtml: `        <p>
+          マイデイ トーリックは、クーパービジョンの乱視用の1日使い捨てコンタクトレンズです。
+          近視用のマイデイと同じシリコーンハイドロゲル素材(stenfilcon A)を使い、含水率は54%です。
+        </p>
+        <h3>スマートシリコーン</h3>
+        <p>
+          シリコーンを酸素の通り道として効率よく配置する独自の作りで、使うシリコーンの量をおさえ、
+          やわらかいつけ心地を目指したとされています。酸素透過率(Dk/t)は80です。
+        </p>
+        <h3>乱視用の設計</h3>
+        <p>
+          まばたきをしてもレンズの向きがずれにくいように、レンズの形を工夫した乱視用の設計です。
+          乱視の度数(円柱度数)は-0.75D・-1.25D・-1.75D・-2.25Dの4種類です。
+          BCは8.6mm、直径は14.5mmです。
+        </p>
+        <h3>UVカット</h3>
+        <p>
+          紫外線をカットする機能があります。UVカットは補助的なもので、サングラス等の代わりにはなりません。
+        </p>
+        <h3>こんな方に向いています</h3>
+        <ul>
+          <li>乱視があり、酸素を通しやすいシリコーンハイドロゲル素材のワンデーを選びたい方</li>
+          <li>近視用のマイデイを使っていて、乱視用に変えたい方</li>
+        </ul>
+        <p class="note">
+          ※ 度数・乱視軸・カーブなどの詳細仕様は変更される場合があります。乱視用レンズは度数だけでなく
+          乱視軸の指定も必要なため、ご購入前に必ず眼科での検査・処方をふまえてご確認ください。
+        </p>`,
+  },
+
+  // ------------------------------------------------------------------
   // シード ワンデーピュア ビューサポート
   // ------------------------------------------------------------------
   {
