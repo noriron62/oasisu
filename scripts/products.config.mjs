@@ -1445,13 +1445,13 @@ export const products = [
     outputDir: "docs-myday-toric",
     siteName: "マイデイ トーリック最安値通販価格情報",
     theme: { accent: "#2F7A6A", gold: "#E3A72F" },
-    historyUnitKey: "box6",
+    historyUnitKey: "pack90x2",
     searchKeyword: "マイデイ トーリック",
     metaDescription:
-      "クーパービジョンの乱視用ワンデー、マイデイ トーリックの楽天市場・Yahoo!ショッピングの価格を毎日調べ、6箱・4箱・2箱・1箱の最安値を1枚あたりで比較。処方箋なしで買えるショップの価格も載せています。",
+      "クーパービジョンの乱視用ワンデー、マイデイ トーリックの楽天市場・Yahoo!ショッピングの価格を毎日調べ、90枚入り2箱・90枚入り1箱・30枚入り6箱/2箱/1箱の最安値を1枚あたりで比較。処方箋なしで買えるショップの価格も載せています。",
     subtitle:
-      "「6箱」「4箱」「2箱」「1箱」それぞれの単位を基準に、楽天市場・Yahoo!ショッピングの価格を毎日チェックし、それぞれのショップ別最安値を掲載しています。",
-    productSchemaName: "マイデイ トーリック 6箱セット（180枚）",
+      "「90枚入り2箱」「90枚入り1箱」「30枚入り6箱・2箱・1箱」それぞれの単位を基準に、楽天市場・Yahoo!ショッピングの価格を毎日チェックし、それぞれのショップ別最安値を掲載しています。",
+    productSchemaName: "マイデイ トーリック 90枚入り×2箱セット（180枚）",
     brandName: "MyDay",
     brand: "クーパービジョン",
     brandKey: "coopervision",
@@ -1551,63 +1551,89 @@ export const products = [
 
     units: [
       {
-        key: "box6",
-        label: "6箱(180枚)",
+        key: "pack90x2",
+        label: "90枚入り2箱セット(180枚)",
         totalLenses: 180,
         heroLabel: "本日の総合最安値（1枚あたり）",
-        heroName: "マイデイ トーリック 6箱セット(180枚)",
-        priceHint: { min: 14000, max: 24000 },
+        heroName: "マイデイ トーリック 90枚入り×2箱セット(180枚)",
+        priceHint: { min: 14500, max: 21000 },
         hintedKeywords: ["マイデイ トーリック", "マイデイトーリック"],
         introHtml: "",
+        /** 「90枚入りを2箱」らしきものだけを判定する */
         matches(name) {
           if (!name) return false;
           const n = stripShippingPromoText(name.replace(/\s/g, ""));
-          if (/90枚/.test(n)) return false;
+          if (/単品/.test(n)) return false;
+          if (/180枚/.test(n)) return true;
+          const has90 = /90枚/.test(n);
+          const has2Box = /(2箱|×2箱|ｘ2箱|x2箱|2箱セット|90.{0,4}×2|90.{0,4}x2|90.{0,4}ｘ2)/i.test(n);
+          if (/1箱/.test(n) && !has2Box) return false;
+          return has90 && has2Box;
+        },
+      },
+      {
+        key: "pack90x1",
+        label: "90枚入り1箱",
+        totalLenses: 90,
+        heroLabel: "本日の総合最安値（1枚あたり）",
+        heroName: "マイデイ トーリック 90枚入り1箱",
+        priceHint: { min: 7000, max: 10500 },
+        hintedKeywords: ["マイデイ トーリック", "マイデイトーリック"],
+        introHtml: "",
+        /** 「90枚入りを1箱」らしきものだけを判定する(2箱を示す表記は除外) */
+        matches(name) {
+          if (!name) return false;
+          const n = stripShippingPromoText(name.replace(/\s/g, ""));
+          if (!/90枚/.test(n)) return false;
+          if (/180枚/.test(n)) return false;
+          if (/(2箱|3箱|4箱|5箱|6箱|×2|ｘ2|x2)/i.test(n)) return false;
+          return true;
+        },
+      },
+      {
+        key: "box6",
+        label: "30枚入り6箱(180枚)",
+        totalLenses: 180,
+        heroLabel: "本日の総合最安値（1枚あたり）",
+        heroName: "マイデイ トーリック 30枚入り×6箱セット(180枚)",
+        priceHint: { min: 14000, max: 24000 },
+        hintedKeywords: ["マイデイ トーリック", "マイデイトーリック"],
+        introHtml: "",
+        // 90枚入りとの混同を防ぐため、「90枚」を含む商品は除外する
+        matches(name) {
+          if (!name) return false;
+          const n = stripShippingPromoText(name.replace(/\s/g, ""));
+          if (/(90枚|単品)/.test(n)) return false;
           return isBoxCount(n, 6) || /180枚/.test(n);
         },
       },
       {
-        key: "box4",
-        label: "4箱(120枚)",
-        totalLenses: 120,
-        heroLabel: "本日の総合最安値（1枚あたり）",
-        heroName: "マイデイ トーリック 4箱セット(120枚)",
-        priceHint: { min: 9500, max: 16000 },
-        hintedKeywords: ["マイデイ トーリック", "マイデイトーリック"],
-        introHtml: "",
-        matches(name) {
-          if (!name) return false;
-          const n = stripShippingPromoText(name.replace(/\s/g, ""));
-          if (/90枚/.test(n)) return false;
-          return isBoxCount(n, 4) || /120枚/.test(n);
-        },
-      },
-      {
         key: "box2",
-        label: "2箱(60枚)",
+        label: "30枚入り2箱(60枚)",
         totalLenses: 60,
         heroLabel: "本日の総合最安値（1枚あたり）",
-        heroName: "マイデイ トーリック 2箱セット(60枚)",
-        priceHint: { min: 4800, max: 8000 },
+        heroName: "マイデイ トーリック 30枚入り×2箱セット(60枚)",
+        priceHint: { min: 4800, max: 8500 },
         hintedKeywords: ["マイデイ トーリック", "マイデイトーリック"],
         introHtml: "",
+        // 90枚入りとの混同を防ぐため、「90枚」を含む商品は除外する
         matches(name) {
           if (!name) return false;
           const n = stripShippingPromoText(name.replace(/\s/g, ""));
-          if (/90枚/.test(n)) return false;
+          if (/(90枚|単品)/.test(n)) return false;
           return isBoxCount(n, 2) || /60枚/.test(n);
         },
       },
       {
         key: "box1",
-        label: "1箱(30枚)",
+        label: "30枚入り1箱",
         totalLenses: 30,
         heroLabel: "本日の総合最安値（1枚あたり）",
-        heroName: "マイデイ トーリック 1箱(30枚)",
+        heroName: "マイデイ トーリック 30枚入り1箱",
         priceHint: { min: 2400, max: 4000 },
         hintedKeywords: ["マイデイ トーリック", "マイデイトーリック"],
         introHtml: "",
-        // 他の箱数・90枚パックをはっきり示す表記がある商品は、こちらでは対象外にする
+        // 90枚入り・他の箱数をはっきり示す表記がある商品は、こちらでは対象外にする
         matches(name) {
           if (!name) return false;
           const n = stripShippingPromoText(name.replace(/\s/g, ""));
@@ -1617,10 +1643,10 @@ export const products = [
       },
     ],
 
-    productIntroHtml: `    <h2 class="section-heading">6箱(180枚)あたりの価格を中心に比べています</h2>
+    productIntroHtml: `    <h2 class="section-heading">90枚入り2箱(180枚)の価格を中心に比べています</h2>
     <p>
-      マイデイ トーリックは1箱30枚入りで、まとめて買うほど1枚あたりが安くなりやすい商品です。
-      当サイトでは、<strong>6箱(180枚)</strong>を中心に、4箱・2箱・1箱でも楽天市場・Yahoo!ショッピングの価格を比べています。
+      マイデイ トーリックには30枚入りと90枚入りがあります。
+      当サイトでは、<strong>90枚入り2箱(180枚)</strong>を中心に、90枚入り1箱と、30枚入りの6箱・2箱・1箱でも楽天市場・Yahoo!ショッピングの価格を比べています。
     </p>
     <p>
       マイデイ トーリックは、クーパービジョンの販売方針により、<strong>楽天市場・Yahoo!ショッピングのショップでは、
